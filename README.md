@@ -1,29 +1,58 @@
 # webSoundMeter
 
-A starter counter for iPhone, iPad, Android phones and tablets, and desktop browsers. Press + or − to count. Clear resets the value. The count is kept in memory.
+[Open a running local preview](http://127.0.0.1:42693/) · [Standalone HTML](offline.html)
 
-## Offline use
+Estimate changes in ambient sound on an iPhone, iPad, Android phone or tablet, or a desktop browser. No account or server-side processing. This project has no public deployment yet.
 
-With the page focused, use Ctrl+S, ⌘S or **? → Download offline HTML**. Open the saved file in a browser with JavaScript enabled. Download it again for updates.
+## Using the meter
 
-For iPhone and iPad, use Safari’s Share menu and Add to Home Screen. For Android phones and tablets, open Chrome’s menu and choose Install or Add to Home screen. Launch once online to cache the app.
+Press **Start** and allow microphone access. Keep the microphone unobstructed and compare sounds using the same device, position and input settings. The needle and large digits follow the current level. **Average** uses sound energy over active time. **Max** retains the highest smoothed reading.
 
-Automatic uses the browser’s primary language or English if unsupported. Choose from 18 languages. Only the language preference is saved locally. Analytics are disabled until configured.
+**Pause** releases the microphone and holds the results. **Resume** continues the session. **↺** clears all readings, including while running. Keep the page visible. Locking the screen or switching apps can interrupt the session. If permission is blocked, enable the microphone in your browser and system settings, then try again.
+
+## What the numbers mean
+
+The reading is an **estimate**. A browser supplies digital microphone samples without a known acoustic reference. Sensitivity, gain control, processing and clipping vary across devices. The meter requests raw mono input, but the browser may apply processing anyway.
+
+The model uses 100 + 10 log10(mean square) + adjustment, with 100 dB as an assumed reference at unit RMS. A 250 ms exponential smoother acts on power for the current and maximum values. The average weights sampled power by active duration. The dial spans 20–120 dB. Colors are visual landmarks only. Values below 20 display as <20. Extended digital silence triggers a signal warning.
+
+Use **? → Adjust reading** to add the difference from a reference meter at a steady level (±30 dB). For example, if this app reads 56 and the reference reads 60, add 4. Set the adjustment back to zero when changing microphones. A single offset cannot correct frequency response, variable gain or clipping. These estimates are unweighted and unsuitable for hearing safety, compliance or professional measurements.
+
+## Privacy, languages and offline use
+
+Audio is processed locally in memory. The app never records or uploads audio. Readings last until reset or reload. Only language and adjustment preferences use local storage. No analytics are enabled.
+
+The globe offers 18 languages. Automatic uses your browser’s primary language and falls back to English. A URL such as [Japanese](http://127.0.0.1:42693/?lang=ja) overrides saved preferences for that visit.
+
+- iPhone and iPad — open in Safari, tap Share, then Add to Home Screen.
+- Android phones and tablets — open in Chrome and choose Install or Add to Home screen from the menu.
+
+Load once online and allow caching to finish. Reopen from the home screen to use the cached app. Microphone access requires a compatible browser and permission. Use HTTPS when hosting, or loopback for local development.
+
+With the page focused, press **Ctrl+S**, **⌘S** or choose **? → Download offline HTML**. Open webSoundMeter.html alone in a browser that allows JavaScript and microphone access from local files. Some mobile viewers block them. In that case use the home screen version. Download again to update the standalone file.
 
 ## Development
 
 Use Node.js 22.15+ or 24+ and Git. Run from the project root.
 
 ```sh
+node tools/icons.mjs
 node tools/offline.mjs
 node --test tools/verify.mjs
 node tools/preview.mjs
 ```
 
-Open [the preview](http://127.0.0.1:4173/). A different port can be passed as the last argument. After release authorization, use `node tools/publish.mjs` on clean main with the confirmed origin. Verify Pages separately.
+The icon command regenerates all three PNGs. The preview listens on 127.0.0.1 port 42693. Pass a different port as the last argument to avoid a previous service worker. In a second terminal, optionally test with Python 3, Playwright and installed Microsoft Edge. The test uses a synthetic microphone.
+
+```sh
+python -m pip install playwright
+python tools/browser.py
+```
+
+Pass the same port to both scripts. For an authorized release, confirm the destination, configure origin, then run `node tools/publish.mjs` on clean main. Verify Pages separately.
 
 ## Author and license
 
 I write under the pen name TaiOne, which sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.
 
-[MIT License](LICENSE) · [Handoff](docs/HANDOFF.md)
+[MIT License](LICENSE) · [Source notes](docs/RIGHTS.md) · [Handoff](docs/HANDOFF.md)
