@@ -55,3 +55,67 @@ test('cache and home screen assets are local', () => {
   assert.equal(manifest.start_url,'./');
   for (const icon of manifest.icons) assert.ok(files.has(icon.src), icon.src);
 });
+
+const {createMeter, decibels, elapsedTime} = createRequire(import.meta.url)('../meter.js');
+
+test('a tenfold amplitude change adds twenty dB', () => {
+  const meter = createMeter();
+  meter.sample([.01,-.01],1);
+  const first = meter.read();
+  assert.equal(first.current,60);
+  assert.equal(first.maximum,60);
+  assert.equal(decibels(.01),80);
+  assert.equal(meter.read(-7).current,53);
+  assert.equal(meter.read().current,60);
+});
+
+test('energy average weights elapsed time and includes quiet gaps', () => {
+  const meter = createMeter();
+  meter.sample([.1,-.1],1);
+  meter.sample([0],3);
+  const result = meter.read();
+  assert.equal(result.duration,4);
+  assert.ok(Math.abs(result.average - decibels(.01/4)) < 1e-8);
+  assert.equal(result.maximum,80);
+  assert.ok(result.current < result.average);
+});
+
+test('damping ignores frame rate, resume keeps history and resets smoothing', () => {
+  const meters = [1,10].map(count => {
+    const meter = createMeter();
+    meter.sample([.01],1);
+    for (let i = 0; i < count; i++) meter.sample([.1],.1/count);
+    return meter;
+  });
+  assert.ok(Math.abs(meters[0].read().current - meters[1].read().current) < 1e-10);
+  const {maximum} = meters[0].read();
+  assert.ok(maximum > 60 && maximum < 80);
+  meters[0].resume();
+  meters[0].sample([.001],1);
+  assert.equal(meters[0].read().current,40);
+  assert.equal(meters[0].read().maximum,maximum);
+  assert.equal(meters[0].read().duration,2.1);
+});
+
+test('empty samples, digital silence and time boundaries', () => {
+  const meter = createMeter();
+  meter.sample([],2);
+  meter.sample([.1],0);
+  assert.equal(meter.read().duration,0);
+  meter.sample([0,0],1);
+  assert.equal(meter.read().current,-Infinity);
+  assert.equal(elapsedTime(0),'00:00');
+  assert.equal(elapsedTime(3599.9),'59:59');
+  assert.equal(elapsedTime(3600),'01:00:00');
+  assert.equal(elapsedTime(3700),'01:01:40');
+});
+
+test('URL locale matching and primary-only fallbacks', () => {
+  const {matchLanguage} = createRequire(import.meta.url)('../locales.js');
+  assert.equal(matchLanguage('zh-HK'),'zh-TW');
+  assert.equal(matchLanguage('zh-SG'),'zh-CN');
+  assert.equal(matchLanguage('invalid'),undefined);
+  assert.equal(detectLanguage(['nl','zh-TW']),'en');
+  assert.equal(detectLanguage(['pt-BR','es']),'pt');
+  assert.equal(detectLanguage([]),'en');
+});

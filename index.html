@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
-  <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="webSoundMeter — a simple offline counter for phones, tablets and desktops.">
-  <title>webSoundMeter</title>
+  <meta name="theme-color" content="#e8e6df">
+  <meta name="description" content="Estimate ambient sound in decibels with a live needle, average and maximum on your phone, tablet or desktop. Audio stays on your device.">
+  <title>webSoundMeter · Sound level meter</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./meter.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
@@ -22,23 +23,80 @@
 <body>
   <main>
     <header>
-      <strong dir="ltr">webSoundMeter</strong>
       <small id="version" dir="ltr"></small>
-      <select id="language" aria-label="Language"></select>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+      <div class="grille" aria-hidden="true"></div>
+      <div class="tools">
+        <label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg>
+          <select id="language" aria-label="Language"></select>
+        </label>
+        <button id="help" aria-label="Help" aria-haspopup="dialog"><span>?</span></button>
+      </div>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
+    <div class="dial" aria-hidden="true">
+      <svg viewBox="0 0 400 222" dir="ltr">
+        <defs>
+          <linearGradient id="rim" x2=".25" y2="1">
+            <stop stop-color="#fff"/><stop offset="1" stop-color="#918d81"/>
+          </linearGradient>
+          <linearGradient id="cap" x2=".2" y2="1">
+            <stop stop-color="#53544e"/><stop offset="1" stop-color="#242621"/>
+          </linearGradient>
+        </defs>
+        <g id="scale"></g>
+        <text x="200" y="134" class="unit">dB</text>
+        <g id="needle" transform="rotate(-75 200 192)">
+          <path d="M197.1 199 199.2 19 Q200 17 200.8 19 L202.9 199Z" fill="#df5526"/>
+        </g>
+        <g class="pivot">
+          <circle cx="200" cy="192" r="14" fill="url(#rim)" stroke="#a5a296"/>
+          <circle cx="200" cy="192" r="11.6" fill="url(#cap)"/>
+        </g>
+      </svg>
+    </div>
+    <section class="display">
+      <div class="reading" dir="ltr">
+        <svg id="digits" viewBox="0 0 186 98" aria-hidden="true"></svg>
+        <span id="value" class="sr">--</span>
+        <span class="db">dB</span>
+      </div>
+      <dl>
+        <div><dt data-text="average">Average</dt><dd id="average" dir="ltr">--</dd></div>
+        <div><dt data-text="maximum">Max</dt><dd id="maximum" dir="ltr">--</dd></div>
+        <div><dt data-text="time">Time</dt><dd id="elapsed" dir="ltr">00:00</dd></div>
+      </dl>
     </section>
-    <button id="reset" data-text="clear">Clear</button>
+    <div class="actions">
+      <button id="toggle">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <g class="mic"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M4.5 11a7.5 7.5 0 0 0 15 0M12 18.5V22M9 22h6"/></g>
+          <path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/>
+          <path class="cancel" d="M5 5l14 14M5 19 19 5"/>
+        </svg>
+        <span id="action">Start</span>
+      </button>
+      <button id="reset" aria-label="Clear" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4v6h6M4 9a8.4 8.4 0 1 1 .4 7"/></svg>
+      </button>
+    </div>
+    <p id="status" role="status"></p>
   </main>
   <dialog aria-labelledby="guide">
     <form method="dialog">
-      <h2 id="guide" data-text="help">Help</h2>
+      <h2 id="guide" dir="ltr">webSoundMeter</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
+    <p data-text="usage"></p>
+    <p data-text="limits"></p>
+    <details>
+      <summary data-text="adjust"></summary>
+      <p data-text="compare"></p>
+      <div class="trim" dir="ltr">
+        <button id="minus" aria-label="−1 dB">−</button>
+        <output id="offset">0 dB</output>
+        <button id="plus" aria-label="+1 dB">+</button>
+      </div>
+    </details>
     <!-- web:install -->
     <a id="offline" href="./offline.html" download="webSoundMeter.html">
       <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
