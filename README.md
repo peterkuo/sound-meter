@@ -1,8 +1,8 @@
 # webSoundMeter
 
-[Open a running local preview](http://127.0.0.1:42693/) · [Standalone HTML](offline.html)
+[Open webSoundMeter](https://peterkuo.github.io/webSoundMeter/) · [Standalone HTML](https://peterkuo.github.io/webSoundMeter/offline.html)
 
-Estimate changes in ambient sound on an iPhone, iPad, Android phone or tablet, or a desktop browser. No account or server-side processing. This project has no public deployment yet.
+Estimate changes in ambient sound on an iPhone, iPad, Android phone or tablet, or a desktop browser. No account or server-side processing.
 
 ## Using the meter
 
@@ -20,9 +20,9 @@ Use **? → Adjust reading** to add the difference from a reference meter at a s
 
 ## Privacy, languages and offline use
 
-Audio is processed locally in memory. The app never records or uploads audio. Readings last until reset or reload. Only language and adjustment preferences use local storage. No analytics are enabled.
+Audio is processed locally in memory. The app never records or uploads audio. Readings last until reset or reload. Only language and adjustment preferences use local storage. No analytics are enabled. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) logs visitor IP addresses for security.
 
-The globe offers 18 languages. Automatic uses your browser’s primary language and falls back to English. A URL such as [Japanese](http://127.0.0.1:42693/?lang=ja) overrides saved preferences for that visit.
+The globe offers 18 languages. Automatic uses your browser’s primary language and falls back to English. A URL such as [Japanese](https://peterkuo.github.io/webSoundMeter/?lang=ja) overrides saved preferences for that visit.
 
 - iPhone and iPad — open in Safari, tap Share, then Add to Home Screen.
 - Android phones and tablets — open in Chrome and choose Install or Add to Home screen from the menu.
@@ -42,14 +42,14 @@ node --test tools/verify.mjs
 node tools/preview.mjs
 ```
 
-The icon command regenerates all three PNGs. The preview listens on 127.0.0.1 port 42693. Pass a different port as the last argument to avoid a previous service worker. In a second terminal, optionally test with Python 3, Playwright and installed Microsoft Edge. The test uses a synthetic microphone.
+The icon command regenerates all three PNGs. [Open the local preview](http://127.0.0.1:42693/) after starting the server. Pass a different port as the last argument to avoid a previous service worker. In a second terminal, optionally test with Python 3, Playwright and installed Microsoft Edge. The test uses a synthetic microphone.
 
 ```sh
 python -m pip install playwright
 python tools/browser.py
 ```
 
-Pass the same port to both scripts. For an authorized release, confirm the destination, configure origin, then run `node tools/publish.mjs` on clean main. Verify Pages separately.
+Pass the same port to both scripts. For an authorized release, verify origin and run `node tools/publish.mjs` on clean main. GitHub Pages serves the root of main. Verify the deployment, version and offline download separately. Keep the [sitemap](sitemap.xml) and language links in index.html in sync.
 
 ## Author and license
 

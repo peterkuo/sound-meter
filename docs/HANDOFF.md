@@ -13,11 +13,12 @@
 
 - 依 README 指令執行 `node tools/preview.mjs`，本機 http://127.0.0.1:42693/ 。僅監聽回送位址，不會提供手機跨裝置連線。開發時換埠避開舊快取。版本由 version.js 和 sw.js 共用，快取依作用域分隔。主畫面圖示用 `node tools/icons.mjs` 重新產生。
 - 更新後執行 `node tools/offline.mjs`、`node --test tools/verify.mjs`。offline.html 隨來源提交，下載時命名為 webSoundMeter.html，包含原始碼、MIT 全文和內嵌 SVG。線上安裝與下載不放入單檔。預覽伺服器運作時可另跑 `python tools/browser.py`。
-- 尚未設定 origin、GitHub 目的地、可見性、Pages、英文 About、正式網址、索引、GoatCounter 和 Search Console。未發布。首次發布前確認這些項目及 RIGHTS.md 待查事項，更新 README 正式連結。取得明確指示後在乾淨 main 使用 `node tools/publish.mjs`，核對 GitHub 雜湊、Pages 部署、線上版本與離線下載。
+- 發布目標為公開的 [peterkuo/webSoundMeter](https://github.com/peterkuo/webSoundMeter)，Pages 來源為 main 根目錄，[正式入口](https://peterkuo.github.io/webSoundMeter/)。v001 為首發版本。已同步 webapp-kit 公開規則快照的 QR Code 回報要求。取得發布指示後在乾淨 main 使用 `node tools/publish.mjs`，核對 GitHub 雜湊、Pages 部署、線上版本與離線下載，確認上線後附上正式入口 QR Code。
+- index.html、site.js 與 sitemap.xml 配置自動入口及 18 種語言連結。未提供本專案 GoatCounter 與 Search Console 設定，未啟用統計、提交網站地圖或確認收錄。發布查核見 RIGHTS.md。
 
 ## 驗證
 
-- Node 24.20.0 的 9 項測試通過。涵蓋語系、單檔、授權、快捷鍵、快取、能量平均、平滑、暫停恢復、時間與讀值。
+- Node 24.20.0 的 10 項測試通過。涵蓋語系、單檔、授權、快捷鍵、快取、能量平均、平滑、暫停恢復、時間與讀值。
 - Windows Edge 159 無頭模式搭配 Playwright，1 kHz 合成音 RMS 0.01 在本模型顯示 60 dB，加 1 後顯示 61。已驗證暫停、歸零、靜音與恢復、網站拒絕權限、取消後才授權、模擬隱藏頁面、釋放音軌。合成數值僅驗證換算，沒有測到真實聲壓誤差。
 - Edge 以模擬觸控檢查 28 組視窗尺寸（包含 320×568、390×844、360×800、768×1024、800×1280 與橫向），另檢查 5 組桌面尺寸。18 語系和 8 種狀態在觸控尺寸下無捲動溢出、主鍵垂直位移或說明橫向溢出。另模擬手機及平板直橫向安全區間距。已測語言直達、重載、自動、RTL。
 - Edge 自動化 Ctrl+S、Meta+S、問號下載檔和建置檔逐位元組相同。新瀏覽器環境斷網後單獨 file:// 開啟並測量、切換語言、重載和核對授權。網站完成快取後斷網重載可測量。

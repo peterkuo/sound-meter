@@ -119,3 +119,15 @@ test('URL locale matching and primary-only fallbacks', () => {
   assert.equal(detectLanguage(['pt-BR','es']),'pt');
   assert.equal(detectLanguage([]),'en');
 });
+
+test('production links, sitemap and language selection agree', () => {
+  const base = 'https://peterkuo.github.io/webSoundMeter/';
+  const html = read('index.html');
+  const urls = [base, ...Object.keys(messages).map(code => base + '?lang=' + code)];
+  const alternates = [...html.matchAll(/rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
+  assert.deepEqual(alternates.map(m => m[1]), ['x-default', ...Object.keys(messages)]);
+  assert.deepEqual(alternates.map(m => m[2]), urls);
+  assert.deepEqual([...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]),urls);
+  assert.ok(html.includes('rel="canonical" href="' + base + '"'));
+  assert.ok(!read('offline.html').includes(base));
+});
