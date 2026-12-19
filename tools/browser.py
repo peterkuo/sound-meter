@@ -37,7 +37,7 @@ with sync_playwright() as pw, TemporaryDirectory() as folder:
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(url)
-    assert 'webSoundMeter' in page.title()
+    assert page.title() == '音量計'
     assert page.locator('html').get_attribute('lang') == 'zh-TW'
     page.evaluate("navigator.serviceWorker.ready.then(() => true)")
     check_level(page)
