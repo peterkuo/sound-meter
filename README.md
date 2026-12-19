@@ -6,6 +6,10 @@ Browser tabs check for a newer release each time you open or reload the page. In
 
 Estimate changes in ambient sound on an iPhone, iPad, Android phone or tablet, or a desktop browser. No account or server-side processing.
 
+## Page views
+
+On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) counts online page visits under the fixed path `/webSoundMeter/`. The request uses a fixed title and a random cache buster. It excludes URL parameters, fragments, user input and actions. Local previews, offline launches and downloaded files skip counting.
+
 ## Using the meter
 
 Press **Start** and allow microphone access. Keep the microphone unobstructed and compare sounds using the same device, position and input settings. The needle and large digits follow the current level. **Average** uses sound energy over active time. **Max** retains the highest smoothed reading.
@@ -22,7 +26,7 @@ Use **? → Adjust reading** to add the difference from a reference meter at a s
 
 ## Privacy, languages and offline use
 
-Audio is processed locally in memory. The app never records or uploads audio. Readings last until reset or reload. Only language and adjustment preferences use local storage. No analytics are enabled. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) logs visitor IP addresses for security.
+Audio is processed locally in memory. The app never records or uploads audio. Readings last until reset or reload. Only language and adjustment preferences use local storage.  [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) logs visitor IP addresses for security.
 
 The globe offers 18 languages. Automatic uses your browser’s primary language and falls back to English. A URL such as [Japanese](https://peterkuo.github.io/webSoundMeter/?lang=ja) overrides saved preferences for that visit.
 
