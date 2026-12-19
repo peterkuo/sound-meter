@@ -1,6 +1,6 @@
 {
-  "name": "webSoundMeter",
-  "short_name": "webSoundMeter",
+  "name": "Sound meter",
+  "short_name": "Sound meter",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
@@ -18,5 +18,6 @@
       "sizes": "512x512",
       "type": "image/png"
     }
-  ]
+  ],
+  "dir": "ltr"
 }
