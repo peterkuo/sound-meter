@@ -1,6 +1,8 @@
 # webSoundMeter
 
-[Open webSoundMeter](https://peterkuo.github.io/webSoundMeter/) · [Standalone HTML](https://peterkuo.github.io/webSoundMeter/offline.html)
+[Open webSoundMeter](https://peterkuo.github.io/webSoundMeter/) · [Standalone HTML](https://peterkuo.github.io/webSoundMeter/offline.html) · [Browse all apps](https://peterkuo.github.io/webApps/)
+
+After the first successful cache, use **? → Check for updates and install** to get a newer version. Reopening the site or Home Screen app keeps the installed version until you request an update. The new version takes effect on the next launch. Clearing site data removes the installed copy. Save the offline HTML first to keep this version. Saved files never update themselves.
 
 Estimate changes in ambient sound on an iPhone, iPad, Android phone or tablet, or a desktop browser. No account or server-side processing.
 

@@ -1,5 +1,11 @@
 # webSoundMeter 接手紀錄
 
+## 手動更新與頂端檢查
+
+本次列入 [webApps](https://peterkuo.github.io/webApps/) 公開目錄，README 加入回程連結。首次成功快取後，僅在問號內按「檢查更新並安裝」才查版。新版下次啟動生效。
+
+Edge 模擬手機、平板直橫向與安全區，測過重開、復線不換版、更新失敗保留原版，以及安裝後斷網重開。仍需在 iPhone、iPad 的 Safari 和主畫面實測頂端清晰度及工具列伸縮，Android 手機和平板 Chrome 亦待實機確認。
+
 2026-12-18，獨立本機 Git，main，v001。先讀 [協作規則](../AGENTS.md)、[README](../README.md) 和 [來源與授權](RIGHTS.md)。使用相鄰 webapp-kit 的 tools/new.mjs 建立，共用快照見 WEBAPP-RULES.md。本次的分貝計設計是產品選擇，未更動共用規則、webTimer 或其他產品。
 
 ## 用途與取捨
