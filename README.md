@@ -1,6 +1,6 @@
-# webSoundMeter
+# Sound meter
 
-[Open webSoundMeter](https://peterkuo.github.io/webSoundMeter/) · [Standalone HTML](https://peterkuo.github.io/webSoundMeter/offline.html) · [Browse all apps](https://peterkuo.github.io/webApps/)
+[Open Sound meter](https://peterkuo.github.io/sound-meter/) · [Standalone HTML](https://peterkuo.github.io/sound-meter/offline.html) · [Browse all apps](https://peterkuo.github.io/apps/)
 
 Browser tabs check for a newer release each time you open or reload the page. Installed apps keep a separate cached version. Use **? → Check for updates and install** inside the installed app to upgrade it. The new version takes effect on the next launch. Clearing site data removes the installed copy. Save the offline HTML first to keep this version. Saved files never update themselves.
 
@@ -8,7 +8,7 @@ Estimate changes in ambient sound on an iPhone, iPad, Android phone or tablet, o
 
 ## Page views
 
-On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) counts online page visits under the fixed path `/webSoundMeter/`. The request uses a fixed title and a random cache buster. It excludes URL parameters, fragments, user input and actions. Local previews, offline launches and downloaded files skip counting.
+On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) counts online page visits under the fixed path `/sound-meter/`. The request uses a fixed title and a random cache buster. It excludes URL parameters, fragments, user input and actions. Local previews, offline launches and downloaded files skip counting.
 
 ## Using the meter
 
@@ -28,14 +28,14 @@ Use **? → Adjust reading** to add the difference from a reference meter at a s
 
 Audio is processed locally in memory. The app never records or uploads audio. Readings last until reset or reload. Only language and adjustment preferences use local storage.  [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) logs visitor IP addresses for security.
 
-The globe offers 18 languages. Automatic uses your browser’s primary language and falls back to English. A URL such as [Japanese](https://peterkuo.github.io/webSoundMeter/?lang=ja) overrides saved preferences for that visit.
+The globe offers 18 languages. Automatic uses your browser’s primary language and falls back to English. A URL such as [Japanese](https://peterkuo.github.io/sound-meter/?lang=ja) overrides saved preferences for that visit.
 
 - iPhone and iPad — open in Safari, tap Share, then Add to Home Screen.
 - Android phones and tablets — open in Chrome and choose Install or Add to Home screen from the menu.
 
 Load once online and allow caching to finish. Reopen from the home screen to use the cached app. Microphone access requires a compatible browser and permission. Use HTTPS when hosting, or loopback for local development.
 
-With the page focused, press **Ctrl+S**, **⌘S** or choose **? → Download offline HTML**. Open webSoundMeter.html alone in a browser that allows JavaScript and microphone access from local files. Some mobile viewers block them. In that case use the home screen version. Download again to update the standalone file.
+With the page focused, press **Ctrl+S**, **⌘S** or choose **? → Download offline HTML**. Open sound-meter.html alone in a browser that allows JavaScript and microphone access from local files. Some mobile viewers block them. In that case use the home screen version. Download again to update the standalone file.
 
 ## Development
 

@@ -131,7 +131,7 @@ test('URL locale matching and primary-only fallbacks', () => {
 });
 
 test('production links, sitemap and language selection agree', () => {
-  const base = 'https://peterkuo.github.io/webSoundMeter/';
+  const base = 'https://peterkuo.github.io/sound-meter/';
   const html = read('index.html');
   const urls = [base, ...Object.keys(messages).map(code => base + '?lang=' + code)];
   const alternates = [...html.matchAll(/rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
@@ -230,7 +230,7 @@ test('browser launches advance independently from installed windows, including o
 });
 
 test('one public GoatCounter visit, isolated from private URLs and offline use', () => {
-  const entry = 'https://peterkuo.github.io/webSoundMeter/';
+  const entry = 'https://peterkuo.github.io/sound-meter/';
   const code = read('site.js').split('// Count public page visits only.')[1].split('// End page count.')[0];
   function simulate(url, online = true, frame = false) {
     const hits = [], handlers = new Set();
@@ -255,13 +255,13 @@ test('one public GoatCounter visit, isolated from private URLs and offline use',
     const [[u,options]] = hits;
     assert.equal(u.origin+u.pathname,'https://taione.goatcounter.com/count');
     assert.deepEqual([...u.searchParams.keys()],['p','t','rnd']);
-    assert.equal(u.searchParams.get('p'),'/webSoundMeter/');
-    assert.equal(u.searchParams.get('t'),'webSoundMeter');
+    assert.equal(u.searchParams.get('p'),'/sound-meter/');
+    assert.equal(u.searchParams.get('t'),'sound-meter');
     assert.equal(options.credentials,'omit');
     assert.equal(options.referrerPolicy,'origin');
   }
-  for (const addr of ['file:///webSoundMeter/index.html','http://localhost/webSoundMeter/',
-    'https://example.org/webSoundMeter/',entry+'other.html',entry+'offline.html',entry+'nested/']) {
+  for (const addr of ['file:///sound-meter/index.html','http://localhost/sound-meter/',
+    'https://example.org/sound-meter/',entry+'other.html',entry+'offline.html',entry+'nested/']) {
     assert.equal(simulate(addr).length,0);
   }
   assert.equal(simulate(entry,false).length,0);

@@ -1,4 +1,4 @@
-# webSoundMeter 專案規則
+# sound-meter 專案規則
 
 本專案為獨立的 GitHub Pages 靜態 Web App。先讀全域指示指定的共用庫，或相鄰的 ../webapp-kit/AGENTS.md 及其共用章節。無法存取時讀 [完整規則快照](docs/WEBAPP-RULES.md)。以繁體中文溝通。
 
