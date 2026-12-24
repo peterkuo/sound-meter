@@ -2,7 +2,11 @@
 
 ## v013 R053 分享鍵、R034 說明分段粗體、R037 清單入口與穩定性修補（2026-12-25）
 
-- **版號**：依 `publishing.md` 由 `v012` 編至 `v013`（`version.js`），已重建 `offline.html`（`node tools/offline.mjs`），授權提交並經 `node tools/publish.mjs` 封存 `v012` 後推送至 `origin/main`。
+- **版號與發布**：依 `publishing.md` 由 `v012` 編至 `v013`（`version.js`），重建 `offline.html`（`node tools/offline.mjs`），以 `7fcf09f` 提交功能修補，並經 `node tools/publish.mjs` 封存 `v012` 至 `history/v012.html`（`history/index.json` 更新）、產生發布提交 `c3cc8500620e27aa93d18c67f451139ae2bd3789` 推送至 `origin/main`（`git ls-remote` 已核對相符）。
+- **GitHub Pages**：`gh api` 已確認 `c3cc8500620e27aa93d18c67f451139ae2bd3789` 之部署 `8832561805` 為 `built` / `success`（正式網址：`https://peterkuo.github.io/sound-meter/`）。本機 DNS 將 `peterkuo.github.io` 解析至 `202.39.62.156` / `2001:b000:1a0:3505:202:39:62:15d` 並於 HTTPS 連線逾時，故本機尚未完成線上 HTTP 讀回、即時瀏覽器與統計請求實測。
+- **清單同步狀態**：
+  - **Local 測試清單（`webApps.html`）**：已執行 `node tools/catalog.mjs --refresh`，`sound-meter` 已更新為 `v013`（本機顯示 `live.status` 為「未能核對」，同因上述 DNS 連線逾時）。
+  - **公開目錄（`webApps`）**：**待同步**（目前仍為 `v011`）。因本機無法直連 `peterkuo.github.io` 驗收 Pages，且 `webApps` 佇列前方已有 10 筆排隊工作，未繞過驗收強行寫入；待 `peterkuo.github.io` 可連線後執行 `cd C:\projects\webApp\webapp-kit; node tools/publish-app.mjs sound-meter --sync` 補齊。
 - **發布前核對**：`sitemap.xml` 齊全（19 網址：入口＋18 語系）；`robots.txt` 比照同層工具由 `pagesHome` 統一維護；成熟工具不加 `Beta` 標記；`webApps` 既有 `app10` 條目與 18 語系 `summary10` 一致；`tools/directory-names.json` 最後修改早於 `webApps` 上次同步日期。
 - **R053 分享按鈕**：歸類為「純個人即時工具」，將 `#share` 置於「？」說明頁頂端顯眼處（主頁維持極簡單鍵，離線單檔省略）；點擊優先呼叫 `navigator.share`，不支援時複製乾淨網址（`location.origin + location.pathname`，不帶查詢參數）並顯示 18 語系回饋。
 - **R034 使用說明分段與粗體**：`locales.js` 全 18 語系 `usage`／`limits` 分為重點段落並標粗關鍵動作與安全警示；`app.js` 以安全 DOM 建構器（`renderRichText`，零 `innerHTML`）渲染 `<p>` 與 `<strong>`。
@@ -13,7 +17,7 @@
   - `app.js` `adjust()`：鉗制 `offset` 於 `±30 dB`。
   - `tools/history.mjs` 未來封存下載檔名改為 `sound-meter-vXXX.html`（保留 `archive:webSoundMeter:vXXX:` 儲存鍵相容既有封存）；`docs/RIGHTS.md` 與 `docs/HISTORY.md` 標題同步改為 `sound-meter`。
 - **驗證結果**：`node --check` 全 JS 通過；`node --test tools/verify.mjs` **22/22 通過**；無頭 Edge Playwright 驗證 `from=webApps` 清理與快取分流、`#share` 複製與回饋、R034 段落與粗體、合成音 `60 dB` 測量／歸零、`1280x800`／`390x844`／`320x568`（`ar` RTL）無溢位、`file://` `offline.html` 正常，0 筆 `console.error`/`pageerror`/`requestfailed`。
-- **待實測**：iPhone／iPad Safari、Android 手機／平板 Chrome 實機、macOS `⌘S` 與 18 語系母語校對；另上次 `v012` 之 `webApps` 公開目錄同步待本次一併發布或網路恢復後同步。
+- **待實測**：iPhone／iPad Safari、Android 手機／平板 Chrome 實機、macOS `⌘S` 與 18 語系母語校對；另本機無法直連 `peterkuo.github.io` 期間，`webApps` 公開目錄同步（`v011` → `v013`）與正式站 HTTP／統計讀回待網路恢復後補驗。
 
 ## v012 R042 署名與清單連結、知識庫建置（2026-12-25）
 
