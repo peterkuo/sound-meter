@@ -31,14 +31,29 @@ test('18 languages, complete labels and primary language fallback', () => {
   assert.equal(detectLanguage([], 'fr-CA'),'fr');
 });
 
+const moreAppsTag = /<a id="moreApps" href="https:\/\/peterkuo\.github\.io\/webApps\/" target="_blank" rel="noopener noreferrer" data-text="moreApps">[^<]*<\/a>/g;
+
 test('one portable file with same version and full license', () => {
   const html = read('offline.html');
   assert.equal(html,offlineHTML(),'Rebuild with node tools/offline.mjs');
   assert.ok(html.includes(read('LICENSE').trimEnd()));
   assert.ok(html.includes(read('version.js').trim()));
-  assert.doesNotMatch(html, /(?:href|src)\s*=|goatcounter|google-site-verification/i);
+  const allowed = html.match(moreAppsTag) || [];
+  assert.equal(allowed.length,1,'Expected single R042 directory link in offline.html');
+  assert.doesNotMatch(html.replace(moreAppsTag,''), /(?:href|src)\s*=|goatcounter|google-site-verification/i);
   assert.doesNotMatch(read('style.css'),/@import\b|url\(/i);
   assert.match(read('index.html'), /href="\.\/offline.html" download=/);
+});
+
+test('R042 attribution beside version and directory link at bottom of Help', () => {
+  const page = read('index.html');
+  assert.match(page, /<span class="stamp" dir="ltr"><small id="version"><\/small> <span class="author-by">by TaiOne<\/span><\/span>/);
+  const footer = page.match(/<footer>([\s\S]*?)<\/footer>/)[1];
+  assert.match(footer, /<a id="moreApps" href="https:\/\/peterkuo\.github\.io\/webApps\/" target="_blank" rel="noopener noreferrer" data-text="moreApps">[^<]*<\/a>\s*$/);
+  for (const [lang, t] of Object.entries(messages)) {
+    assert.ok(t.moreApps.includes('TaiOne'), lang + ' moreApps');
+    assert.ok(t.moreAppsLabel.includes('TaiOne'), lang + ' moreAppsLabel');
+  }
 });
 
 test('keyboard shortcuts trigger the download link', () => {

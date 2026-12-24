@@ -30,6 +30,7 @@ function translate() {
     el(id).title = label;
   }
   for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
+  el('moreApps').setAttribute('aria-label', t.moreAppsLabel);
   render();
 }
 language.onchange = () => {

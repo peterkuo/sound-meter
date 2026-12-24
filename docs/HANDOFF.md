@@ -1,4 +1,18 @@
-# webSoundMeter 接手紀錄
+# sound-meter 接手紀錄
+
+## v012 R042 署名與清單連結、知識庫建置（2026-12-25）
+
+- **版號與發布**：依 `publishing.md` 由 `v011` 編至 `v012`（`version.js`），已重建 `offline.html`（`node tools/offline.mjs`），授權於 `main` 提交並推送發布至 `https://peterkuo.github.io/sound-meter/`（發布工具同步封存 `v011` 至 `history/v011.html`）。
+- **補齊 R042**：頂部版號旁新增純文字不可點擊 `by TaiOne`（`<span class="stamp" dir="ltr"><small id="version"></small> <span class="author-by">by TaiOne</span></span>`，`#version` 僅存版號）；「？」說明頁尾最末新增在地化 `#moreApps` 連結（`https://peterkuo.github.io/webApps/`、`target="_blank"`、`rel="noopener noreferrer"`、18 語系 `moreApps` 與註明另開分頁的 `moreAppsLabel`）；320px 窄螢幕調整 `.stamp` 字級與 `.grille` 寬度避免碰撞。
+- **離線／封存單一連結白名單（對齊提案 #2717）**：`tools/verify.mjs` 與 `tools/history.mjs` 僅精準放行單一 `#moreApps` 連結，其餘任何 `href`/`src` 仍嚴格阻擋；`tools/verify.mjs` 新增 R042 檢查。
+- **新增專案知識庫**：依範本建立精簡三層 [KNOWLEDGE.md](KNOWLEDGE.md)（涵蓋憲法原則、關鍵決策、踩坑解法與待壓縮收件區）。
+- **已送共通規範提案**：`R059`（#2731，R042 320px 窄螢幕頁首防碰撞與 WCAG ≥ 4.5:1 對比度檢核）、`R060`（#2732，`#language` 防截字寬度下限豁免透明覆蓋圖示鈕）；另附議既有提案 `#2717`。
+- **測試與驗證**：`node --test tools/verify.mjs`（含 `history.test.mjs`）21/21 通過；R042 白名單正反向測試通過；Edge 無頭 Playwright 合成音（1 kHz RMS 0.01 → `60 dB`）驗證核心流程、權限拒絕、遲到授權釋放、背景釋放、`localStorage`（語系與偏移）重整還原、離線快取、`file://` 單檔開啟、RTL、下載逐位元組相符、`console.error`/`pageerror`/`requestfailed` 皆 0，桌面 `1280x800`／平板 `768x1024`／手機 `390x844`／窄螢幕 `320x568`（含 `ar` RTL）／橫向 `844x390` 均無水平溢位且主按鍵可見、R042 頁首無重疊（`#moreApps` 44px 高、`.trim` 44×44px）。本機開發與測試指令：`node tools/offline.mjs`、`node --test tools/verify.mjs`、`node tools/preview.mjs`。
+- **已知限制與下一步（待討論／待實測）**：
+  1. **R053 分享按鈕位置**：尚未實作；建議歸類「純個人即時工具」，置於「？」說明頁頂端（不加主頁按鈕）。
+  2. **R034 使用說明分段與粗體**：目前 `locales.js` 的 `usage`／`limits` 為單段純文字（`textContent`），需討論安全分段加粗 18 語系重點的方式。
+  3. **提案 `#2717`／`#2731`／`#2732`**：待 `webapp-kit` 共通規範定案後同步。
+  4. **其餘整理與實機**：`tools/history.mjs` 未來封存下載檔名仍為 `webSoundMeter-`（既有封存儲存鍵 `archive:webSoundMeter:vXXX:` 須保留勿動）；`docs/RIGHTS.md` 與 `docs/HISTORY.md` 標題仍留舊名；iPhone／iPad Safari 與 Android 手機／平板 Chrome 實機及 macOS `⌘S` 仍待實測。
 
 ## v009 更新說明（R030）
 
