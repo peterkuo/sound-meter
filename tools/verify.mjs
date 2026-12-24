@@ -23,7 +23,9 @@ test('18 languages, complete labels and primary language fallback', () => {
   for (const [lang, t] of Object.entries(messages)) {
     assert.equal(detectLanguage([lang]),lang);
     for (const field of Object.keys(messages.en)) assert.ok(t[field]?.trim(),lang+' '+field);
-    for (const [,field] of read('index.html').matchAll(/data-text="([^"]+)"/g)) assert.ok(t[field],field);
+    for (const [,field] of read('index.html').matchAll(/data-(?:text|rich)="([^"]+)"/g)) assert.ok(t[field],field);
+    assert.ok(/\*\*[^*]+\*\*/.test(t.usage) && t.usage.includes('\n\n'), lang + ' R034 usage');
+    assert.ok(/\*\*[^*]+\*\*/.test(t.limits) && t.limits.includes('\n\n'), lang + ' R034 limits');
   }
   assert.equal(detectLanguage(['pl-PL','pt-BR']),'en');
   assert.equal(detectLanguage(['zh-Hant-CN']),'zh-TW');
@@ -43,6 +45,12 @@ test('one portable file with same version and full license', () => {
   assert.doesNotMatch(html.replace(moreAppsTag,''), /(?:href|src)\s*=|goatcounter|google-site-verification/i);
   assert.doesNotMatch(read('style.css'),/@import\b|url\(/i);
   assert.match(read('index.html'), /href="\.\/offline.html" download=/);
+});
+
+test('R053 share button placed at top of Help dialog, omitted from offline HTML', () => {
+  const page = read('index.html');
+  assert.match(page, /<dialog\b[^>]*>[\s\S]*?<form method="dialog">[\s\S]*?<\/form>\s*<!-- web:share -->\s*<div class="share-row">\s*<button id="share" type="button" data-text="share">/);
+  assert.doesNotMatch(read('offline.html'), /id="share"/);
 });
 
 test('R042 attribution beside version and directory link at bottom of Help', () => {
@@ -229,17 +237,18 @@ test('browser launches advance independently from installed windows, including o
     events.fetch({request:{url:scope+search,mode:'navigate',method:'GET'},respondWith(p){result=p;}});
     return (await result).text();
   }
-  assert.match(await open('?lang=ja'),/navigator.standalone/);
+  assert.match(await open('?lang=ja'),/navigator\.standalone/);
+  assert.match(await open('?from=webApps&lang=ja'),/window\.__fromDirectory=true;[\s\S]*__assets=browser.*2$/);
   assert.match(await open('?__launch=installed'),/__assets=installed.*1$/);
-  assert.equal(checks,0);
-  assert.match(await open('?__launch=browser'),/__assets=browser.*2$/);
   assert.equal(checks,1);
+  assert.match(await open('?__launch=browser'),/__assets=browser.*2$/);
+  assert.equal(checks,2);
   online=3;broken=true;
   assert.match(await open('?__launch=browser'),/__assets=browser.*2$/);
-  assert.equal(checks,2);
+  assert.equal(checks,3);
   broken=false;
   assert.match(await open('?__launch=installed'),/__assets=installed.*1$/);
-  assert.equal(checks,2);
+  assert.equal(checks,3);
   assert.match(await open('?__launch=browser'),/__assets=browser.*3$/);
   assert.deepEqual(state,{manual:1,browser:3});
 });

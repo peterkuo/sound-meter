@@ -11,8 +11,61 @@ function syncCanonical() {
 syncCanonical();
 document.getElementById('language').addEventListener('change',syncCanonical);
 
-const installedMode = navigator.standalone === true ||
-  (typeof matchMedia === 'function' && matchMedia('(display-mode: standalone), (display-mode: minimal-ui)').matches);
+(() => {
+  const shareBtn = document.getElementById('share');
+  const shareStatus = document.getElementById('shareStatus');
+  if (!shareBtn || !shareStatus) return;
+  shareBtn.onclick = async () => {
+    const lang = document.documentElement.lang;
+    const words = messages[lang] || messages.en;
+    const title = (typeof homeNames !== 'undefined' && homeNames[lang]) || document.title || 'Sound meter';
+    const shareUrl = location.origin + location.pathname;
+    const showStatus = key => {
+      shareStatus.dataset.text = key;
+      shareStatus.textContent = words[key];
+    };
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title, url: shareUrl });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(shareUrl);
+        showStatus('shareCopied');
+        return;
+      }
+    } catch {}
+    try {
+      const box = document.createElement('textarea');
+      box.value = shareUrl;
+      box.setAttribute('readonly', '');
+      box.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+      document.querySelector('dialog').append(box);
+      box.select();
+      const ok = document.execCommand && document.execCommand('copy');
+      box.remove();
+      showStatus(ok ? 'shareCopied' : 'shareFailed');
+    } catch {
+      showStatus('shareFailed');
+    }
+  };
+})();
+
+const fromDirectory = window.__fromDirectory === true ||
+  new URLSearchParams(location.search).get('from') === 'webApps';
+if (location.protocol !== 'file:') {
+  const cleanUrl = new URL(location.href);
+  let dirty = false;
+  if (cleanUrl.searchParams.get('from') === 'webApps') { cleanUrl.searchParams.delete('from'); dirty = true; }
+  if (cleanUrl.searchParams.has('__launch')) { cleanUrl.searchParams.delete('__launch'); dirty = true; }
+  if (dirty) { try { history.replaceState(history.state, '', cleanUrl.href); } catch {} }
+}
+const installedMode = !fromDirectory && (navigator.standalone === true ||
+  (typeof matchMedia === 'function' && matchMedia('(display-mode: standalone), (display-mode: minimal-ui)').matches));
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   const button = document.getElementById('update');
   const status = document.getElementById('updateStatus');

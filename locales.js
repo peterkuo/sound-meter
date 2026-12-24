@@ -1035,3 +1035,132 @@ for (const [code, labels] of Object.entries({
     "moreAppsLabel": "ดูแอปอื่นของ TaiOne (เปิดในแท็บใหม่)"
   }
 })) Object.assign(messages[code], labels);
+
+for (const [code, labels] of Object.entries({
+  "en": {
+    "share": "Share this app",
+    "shareCopied": "Link copied.",
+    "shareFailed": "Could not copy the link.",
+    "usage": "Tap **Start** and allow **microphone access**, keeping the mic unobstructed.\n\nTap **Pause** to freeze readings and release the mic; locking the screen or switching apps may pause measurement. Tap **↺** to clear readings.",
+    "limits": "The **needle** follows live sound, **Max** holds the highest smoothed level, and **Average** uses sound energy.\n\nThese readings are **estimates** that depend on your mic and are **not for safety decisions**."
+  },
+  "zh-TW": {
+    "share": "分享這個應用程式",
+    "shareCopied": "已複製連結。",
+    "shareFailed": "無法複製連結。",
+    "usage": "按**「開始測量」**並允許**麥克風權限**，留意別遮住收音孔。\n\n按**「暫停」**會保留讀值並關閉麥克風；鎖定螢幕或切換 App 可能中斷測量。按 **↺** 歸零。",
+    "limits": "**指針**跟著音量變化，**「最高」**保留平滑後的最高讀值，**「平均」**以聲音能量計算。\n\n讀值為受麥克風影響的**估值**，**請勿用於安全或合規判斷**。"
+  },
+  "zh-CN": {
+    "share": "分享此应用",
+    "shareCopied": "已复制链接。",
+    "shareFailed": "无法复制链接。",
+    "usage": "点按**“开始测量”**并允许**麦克风权限**，注意不要遮挡麦克风。\n\n点按**“暂停”**会保留读数并释放麦克风；锁屏或切换应用可能暂停测量。点按 **↺** 归零。",
+    "limits": "**指针**随音量变化，**“最高”**保留平滑后的最高读数，**“平均”**按声音能量计算。\n\n读数为受麦克风影响的**估值**，**请勿用于安全判断**。"
+  },
+  "ja": {
+    "share": "このアプリを共有",
+    "shareCopied": "リンクをコピーしました。",
+    "shareFailed": "リンクをコピーできませんでした。",
+    "usage": "**「開始」**を押して**マイクの使用**を許可し、マイクを塞がないようにしてください。\n\n**「一時停止」**で測定値を保持してマイクを解放します。画面ロックやアプリ切替で停止することがあります。**↺** でリセットします。",
+    "limits": "**針**は現在の音量に連動し、**「最大」**は平滑化後の最大値、**「平均」**は音のエネルギーから算出します。\n\nこれらはマイク特性に左右される**目安値**であり、**安全判断には使えません**。"
+  },
+  "ko": {
+    "share": "이 앱 공유",
+    "shareCopied": "링크를 복사했습니다.",
+    "shareFailed": "링크를 복사할 수 없습니다.",
+    "usage": "**시작**을 눌러 **마이크 권한**을 허용하고 마이크를 가리지 마세요.\n\n**일시정지**는 수치를 유지하고 마이크를 해제합니다. 화면 잠금이나 앱 전환 시 측정이 멈출 수 있습니다. **↺**로 초기화합니다.",
+    "limits": "**바늘**은 현재 소리를 따라가며, **최대**는 평활화된 최고치, **평균**은 소리 에너지로 계산합니다.\n\n기기의 마이크에 따라 달라지는 **추정치**이므로 **안전 판단에 사용하지 마세요**."
+  },
+  "es": {
+    "share": "Compartir esta app",
+    "shareCopied": "Enlace copiado.",
+    "shareFailed": "No se pudo copiar el enlace.",
+    "usage": "Toca **Iniciar** y permite el **acceso al micrófono** sin obstruirlo.\n\n**Pausar** congela las lecturas y libera el micrófono; bloquear la pantalla o cambiar de app puede pausar la medición. Toca **↺** para borrar.",
+    "limits": "La **aguja** sigue el sonido, **Máx.** conserva el nivel suavizado más alto y **Prom.** usa la energía sonora.\n\nSon **estimaciones** según tu micrófono y **no sirven para decisiones de seguridad**."
+  },
+  "pt": {
+    "share": "Compartilhar este app",
+    "shareCopied": "Link copiado.",
+    "shareFailed": "Não foi possível copiar o link.",
+    "usage": "Toque em **Iniciar** e permita o **acesso ao microfone**, mantendo-o desobstruído.\n\n**Pausar** congela as leituras e libera o microfone; bloquear a tela ou trocar de app pode pausar a medição. Toque em **↺** para limpar.",
+    "limits": "O **ponteiro** acompanha o som, **Máx.** mantém o maior nível suavizado e **Média** usa a energia sonora.\n\nSão **estimativas** dependentes do microfone e **não servem para decisões de segurança**."
+  },
+  "fr": {
+    "share": "Partager cette appli",
+    "shareCopied": "Lien copié.",
+    "shareFailed": "Impossible de copier le lien.",
+    "usage": "Appuyez sur **Démarrer** et autorisez le **microphone** sans l’obstruer.\n\n**Pause** fige les valeurs et libère le micro ; verrouiller l’écran ou changer d’appli peut interrompre la mesure. **↺** réinitialise.",
+    "limits": "L’**aiguille** suit le son, **Max** conserve le pic lissé et **Moy.** calcule l’énergie sonore.\n\nCe sont des **estimations** liées à votre micro, **impropres aux décisions de sécurité**."
+  },
+  "de": {
+    "share": "Diese App teilen",
+    "shareCopied": "Link kopiert.",
+    "shareFailed": "Link konnte nicht kopiert werden.",
+    "usage": "Tippe auf **Start** und erlaube den **Mikrofonzugriff**, ohne das Mikrofon zu verdecken.\n\n**Pause** hält die Werte fest und gibt das Mikrofon frei; Sperrbildschirm oder App-Wechsel können die Messung unterbrechen. **↺** setzt zurück.",
+    "limits": "Der **Zeiger** folgt dem Pegel, **Max** hält den höchsten geglätteten Wert und **Schnitt** nutzt die Schallenergie.\n\nEs sind geräteabhängige **Schätzwerte** und **nicht für Sicherheitsentscheidungen geeignet**."
+  },
+  "it": {
+    "share": "Condividi questa app",
+    "shareCopied": "Link copiato.",
+    "shareFailed": "Impossibile copiare il link.",
+    "usage": "Tocca **Avvia** e consenti l’**accesso al microfono** senza ostruirlo.\n\n**Pausa** blocca i valori e rilascia il microfono; bloccare lo schermo o cambiare app può interrompere la misura. **↺** azzera.",
+    "limits": "L’**ago** segue il suono, **Max** conserva il picco smussato e **Media** usa l’energia sonora.\n\nSono **stime** dipendenti dal microfono e **non adatte a decisioni di sicurezza**."
+  },
+  "ru": {
+    "share": "Поделиться приложением",
+    "shareCopied": "Ссылка скопирована.",
+    "shareFailed": "Не удалось скопировать ссылку.",
+    "usage": "Нажмите **«Старт»** и разрешите **доступ к микрофону**, не закрывая его.\n\n**«Пауза»** фиксирует показания и освобождает микрофон; блокировка экрана или смена приложения может остановить замер. **↺** сбрасывает значения.",
+    "limits": "**Стрелка** следует за уровнем звука, **«Макс.»** хранит сглаженный максимум, **«Сред.»** считает по энергии звука.\n\nЭто **оценочные значения**, зависящие от микрофона; они **не подходят для оценки безопасности**."
+  },
+  "tr": {
+    "share": "Bu uygulamayı paylaş",
+    "shareCopied": "Bağlantı kopyalandı.",
+    "shareFailed": "Bağlantı kopyalanamadı.",
+    "usage": "**Başlat**’a dokunun ve **mikrofon izni** verin; mikrofonu kapatmayın.\n\n**Duraklat** değerleri tutar ve mikrofonu bırakır; ekranı kilitlemek veya uygulama değiştirmek ölçümü durdurabilir. **↺** sıfırlar.",
+    "limits": "**İbre** sesi izler, **Maks** en yüksek yumuşatılmış düzeyi tutar, **Ort.** ses enerjisini kullanır.\n\nBunlar mikrofona bağlı **tahminlerdir** ve **güvenlik kararları için uygun değildir**."
+  },
+  "ar": {
+    "share": "مشاركة هذا التطبيق",
+    "shareCopied": "تم نسخ الرابط.",
+    "shareFailed": "تعذر نسخ الرابط.",
+    "usage": "اضغط **بدء** واسمح **بالوصول إلى الميكروفون** دون تغطيته.\n\n**إيقاف مؤقت** يثبّت القراءات ويحرّر الميكروفون؛ قفل الشاشة أو تبديل التطبيق قد يوقف القياس. اضغط **↺** للمسح.",
+    "limits": "يتبع **المؤشر** الصوت، ويحتفظ **الأقصى** بأعلى مستوى ممهد، ويعتمد **المتوسط** على طاقة الصوت.\n\nهذه القراءات **تقديرات** تعتمد على جهازك و**لا تصلح لقرارات السلامة**."
+  },
+  "hi": {
+    "share": "यह ऐप साझा करें",
+    "shareCopied": "लिंक कॉपी किया गया।",
+    "shareFailed": "लिंक कॉपी नहीं हो सका।",
+    "usage": "**शुरू करें** दबाएँ और **माइक्रोफ़ोन अनुमति** दें; माइक को ढकें नहीं।\n\n**रोकें** रीडिंग स्थिर रखता है और माइक मुक्त करता है; स्क्रीन लॉक या ऐप बदलने पर माप रुक सकता है। **↺** से रीसेट करें।",
+    "limits": "**सुई** ध्वनि का अनुसरण करती है, **अधिकतम** उच्चतम मान रखता है, और **औसत** ध्वनि ऊर्जा से निकलता है।\n\nये माइक पर निर्भर **अनुमान** हैं और **सुरक्षा निर्णयों के लिए उपयुक्त नहीं हैं**।"
+  },
+  "bn": {
+    "share": "এই অ্যাপটি শেয়ার করুন",
+    "shareCopied": "লিঙ্ক কপি হয়েছে।",
+    "shareFailed": "লিঙ্ক কপি করা যায়নি।",
+    "usage": "**শুরু করুন** চাপুন এবং **মাইক্রোফোনের অনুমতি** দিন; মাইক ঢেকে রাখবেন না।\n\n**বিরতি** মান ধরে রেখে মাইক মুক্ত করে; স্ক্রিন লক বা অ্যাপ বদলালে পরিমাপ থেমে যেতে পারে। **↺** চেপে মুছুন।",
+    "limits": "**কাঁটা** শব্দ অনুসরণ করে, **সর্বোচ্চ** সর্বোচ্চ মসৃণ মান রাখে এবং **গড়** শব্দের শক্তি ব্যবহার করে।\n\nএগুলো মাইকের ওপর নির্ভরশীল **আনুমানিক মান** এবং **নিরাপত্তা সিদ্ধান্তের জন্য উপযুক্ত নয়**।"
+  },
+  "id": {
+    "share": "Bagikan aplikasi ini",
+    "shareCopied": "Tautan disalin.",
+    "shareFailed": "Gagal menyalin tautan.",
+    "usage": "Ketuk **Mulai** dan izinkan **akses mikrofon**, jangan halangi mikrofon.\n\n**Jeda** menahan angka dan melepas mikrofon; mengunci layar atau berpindah aplikasi dapat menjeda pengukuran. Ketuk **↺** untuk menghapus.",
+    "limits": "**Jarum** mengikuti suara, **Maks** menyimpan puncak terhalus, dan **Rata-rata** memakai energi suara.\n\nAngka ini hanya **perkiraan** bergantung mikrofon dan **tidak cocok untuk keputusan keselamatan**."
+  },
+  "vi": {
+    "share": "Chia sẻ ứng dụng này",
+    "shareCopied": "Đã sao chép liên kết.",
+    "shareFailed": "Không thể sao chép liên kết.",
+    "usage": "Nhấn **Bắt đầu** và cấp **quyền micrô**, tránh che lỗ mic.\n\n**Tạm dừng** giữ kết quả và giải phóng mic; khóa màn hình hoặc chuyển ứng dụng có thể tạm dừng đo. Nhấn **↺** để xóa.",
+    "limits": "**Kim** theo dõi âm lượng, **Tối đa** giữ mức cao nhất đã làm mượt và **Trung bình** tính theo năng lượng âm.\n\nĐây chỉ là **ước tính** phụ thuộc mic và **không dùng cho quyết định an toàn**."
+  },
+  "th": {
+    "share": "แชร์แอปนี้",
+    "shareCopied": "คัดลอกลิงก์แล้ว",
+    "shareFailed": "ไม่สามารถคัดลอกลิงก์ได้",
+    "usage": "แตะ **เริ่ม** และอนุญาต **สิทธิ์ไมโครโฟน** โดยไม่ปิดบังช่องไมค์\n\n**หยุดชั่วคราว** จะค้างค่าและปล่อยไมค์ การล็อกหน้าจอหรือสลับแอปอาจหยุดการวัด แตะ **↺** เพื่อล้างค่า",
+    "limits": "**เข็ม** แสดงระดับเสียงปัจจุบัน **สูงสุด** เก็บค่าสูงสุดที่ปรับเรียบ และ **เฉลี่ย** คำนวณจากพลังงานเสียง\n\nค่าเหล่านี้เป็นเพียง **ค่าประมาณ** ตามไมโครโฟน **ไม่เหมาะสำหรับตัดสินใจด้านความปลอดภัย**"
+  }
+})) Object.assign(messages[code], labels);

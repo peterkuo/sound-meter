@@ -16,6 +16,25 @@ el('version').textContent = RELEASE;
 language.add(new Option('', 'auto'));
 for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name,code));
 
+function renderRichText(container, text) {
+  container.replaceChildren();
+  for (const part of String(text || '').split(/\n\n+/)) {
+    if (!part.trim()) continue;
+    const p = document.createElement('p');
+    const tokens = part.split(/(\*\*[^*]+\*\*)/g);
+    for (const token of tokens) {
+      if (token.startsWith('**') && token.endsWith('**') && token.length > 4) {
+        const strong = document.createElement('strong');
+        strong.textContent = token.slice(2, -2);
+        p.append(strong);
+      } else if (token) {
+        p.append(document.createTextNode(token));
+      }
+    }
+    container.append(p);
+  }
+}
+
 function translate() {
   const code = choice || detectLanguage(navigator.languages, navigator.language);
   t = messages[code];
@@ -30,6 +49,7 @@ function translate() {
     el(id).title = label;
   }
   for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
+  for (const node of document.querySelectorAll('[data-rich]')) renderRichText(node, t[node.dataset.rich]);
   el('moreApps').setAttribute('aria-label', t.moreAppsLabel);
   render();
 }
@@ -45,7 +65,12 @@ language.onchange = () => {
   translate();
 };
 window.addEventListener('languagechange',()=>{ if (!choice) translate(); });
-el('help').onclick = () => { dialog.showModal(); dialog.scrollTop = 0; };
+el('help').onclick = () => {
+  const shareStatus = el('shareStatus');
+  if (shareStatus) { delete shareStatus.dataset.text; shareStatus.textContent = ''; }
+  dialog.showModal();
+  dialog.scrollTop = 0;
+};
 
 function point(db, r) {
   const a = (db - 70) * 1.32 * Math.PI / 180;
@@ -120,7 +145,7 @@ function render() {
   el('plus').disabled = offset >= 30;
 }
 function adjust(step) {
-  offset += step;
+  offset = Math.max(-30, Math.min(30, offset + step));
   try { localStorage.setItem(trimKey, String(offset)); } catch {}
   render();
 }
@@ -150,9 +175,10 @@ function measure(active) {
   function tick() {
     if (active !== session) return;
     const now = context.currentTime;
-    const dt = now - previousTime;
-    if (dt >= 0.03) {
+    const rawDt = now - previousTime;
+    if (rawDt >= 0.03) {
       previousTime = now;
+      const dt = Math.min(rawDt, 0.25);
       analyser.getFloatTimeDomainData(buffer);
       silent = buffer.some(x => x !== 0) ? 0 : silent + dt;
       // Zero samples between sounds count toward active time and energy.
@@ -181,7 +207,7 @@ async function start() {
   const fail = () => { if (active === session) stop('failed'); };
   try {
     const ctx = active.context = new AudioEngine();
-    ctx.resume().catch(fail);
+    ctx.resume().catch(() => {});
     const stream = await navigator.mediaDevices.getUserMedia({audio:{
       echoCancellation:false, noiseSuppression:false, autoGainControl:false, channelCount:1
     }});

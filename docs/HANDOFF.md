@@ -1,5 +1,20 @@
 # sound-meter 接手紀錄
 
+## v013 R053 分享鍵、R034 說明分段粗體、R037 清單入口與穩定性修補（2026-12-25）
+
+- **版號**：依 `publishing.md` 由 `v012` 編至 `v013`（`version.js`），已重建 `offline.html`（`node tools/offline.mjs`），授權提交並經 `node tools/publish.mjs` 封存 `v012` 後推送至 `origin/main`。
+- **發布前核對**：`sitemap.xml` 齊全（19 網址：入口＋18 語系）；`robots.txt` 比照同層工具由 `pagesHome` 統一維護；成熟工具不加 `Beta` 標記；`webApps` 既有 `app10` 條目與 18 語系 `summary10` 一致；`tools/directory-names.json` 最後修改早於 `webApps` 上次同步日期。
+- **R053 分享按鈕**：歸類為「純個人即時工具」，將 `#share` 置於「？」說明頁頂端顯眼處（主頁維持極簡單鍵，離線單檔省略）；點擊優先呼叫 `navigator.share`，不支援時複製乾淨網址（`location.origin + location.pathname`，不帶查詢參數）並顯示 18 語系回饋。
+- **R034 使用說明分段與粗體**：`locales.js` 全 18 語系 `usage`／`limits` 分為重點段落並標粗關鍵動作與安全警示；`app.js` 以安全 DOM 建構器（`renderRichText`，零 `innerHTML`）渲染 `<p>` 與 `<strong>`。
+- **R037 清單入口優先於顯示模式**：`sw.js` 與 `site.js` 辨認 `from=webApps`，強制走 `browser` 快取與瀏覽器更新提示、不改寫 `manual` 安裝快取，處理後自動移除 `from=webApps` 與 `__launch` 並保留 `lang`。
+- **底層穩定性與衛生修正**：
+  - `app.js` `start()`：避免授權視窗尚未確認前，試探性 `ctx.resume()` 拒絕而誤觸 `stop('failed')`（改由取得串流後 `await ctx.resume()` 統一處理）。
+  - `app.js` `measure()`：將單次取樣 `dt` 上限鉗制於 `0.25s`，防止分頁節流時單幀過度加權能量平均。
+  - `app.js` `adjust()`：鉗制 `offset` 於 `±30 dB`。
+  - `tools/history.mjs` 未來封存下載檔名改為 `sound-meter-vXXX.html`（保留 `archive:webSoundMeter:vXXX:` 儲存鍵相容既有封存）；`docs/RIGHTS.md` 與 `docs/HISTORY.md` 標題同步改為 `sound-meter`。
+- **驗證結果**：`node --check` 全 JS 通過；`node --test tools/verify.mjs` **22/22 通過**；無頭 Edge Playwright 驗證 `from=webApps` 清理與快取分流、`#share` 複製與回饋、R034 段落與粗體、合成音 `60 dB` 測量／歸零、`1280x800`／`390x844`／`320x568`（`ar` RTL）無溢位、`file://` `offline.html` 正常，0 筆 `console.error`/`pageerror`/`requestfailed`。
+- **待實測**：iPhone／iPad Safari、Android 手機／平板 Chrome 實機、macOS `⌘S` 與 18 語系母語校對；另上次 `v012` 之 `webApps` 公開目錄同步待本次一併發布或網路恢復後同步。
+
 ## v012 R042 署名與清單連結、知識庫建置（2026-12-25）
 
 - **版號與發布**：依 `publishing.md` 由 `v011` 編至 `v012`（`version.js`），已重建 `offline.html`（`node tools/offline.mjs`），授權於 `main` 提交並推送發布至 `https://peterkuo.github.io/sound-meter/`（發布工具同步封存 `v011` 至 `history/v011.html`）。

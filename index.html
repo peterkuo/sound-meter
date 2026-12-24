@@ -110,8 +110,14 @@
       <h2 id="guide" dir="ltr">Sound meter</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
-    <p data-text="usage"></p>
-    <p data-text="limits"></p>
+    <!-- web:share -->
+    <div class="share-row">
+      <button id="share" type="button" data-text="share">Share this app</button>
+      <span id="shareStatus" role="status"></span>
+    </div>
+    <!-- /web:share -->
+    <div class="guide-section" data-rich="usage"></div>
+    <div class="guide-section" data-rich="limits"></div>
     <details>
       <summary data-text="adjust"></summary>
       <p data-text="compare"></p>

@@ -187,6 +187,16 @@ summary {display:list-item}
 .trim button {font-size:24px}
 output {text-align:center;min-width:70px;font-variant-numeric:tabular-nums}
 footer {font-size:14px;color:#575d54;padding-top:8px}
+.share-row {margin:.45em 0 .9em}
+#share {
+  display:flex;align-items:center;justify-content:center;width:100%;height:auto;min-height:44px;
+  padding:10px 14px;border-radius:12px;font-weight:600;color:#244536;
+  background:#e7ece5;border:1px solid #c3d1c4;white-space:normal;overflow-wrap:anywhere;
+}
+#share:active {background:#dce5da}
+#shareStatus:not(:empty) {display:block;margin:.4em 0 0;font-size:.9em;color:#345747}
+.guide-section p {margin:.55em 0 .95em}
+.guide-section strong {color:#222820}
 #moreApps {display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 pre {white-space:pre-wrap;font-size:13px}
 @media (max-width:359px),(max-height:670px) {
