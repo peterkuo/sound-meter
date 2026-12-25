@@ -15,14 +15,25 @@ document.getElementById('language').addEventListener('change',syncCanonical);
   const shareBtn = document.getElementById('share');
   const shareStatus = document.getElementById('shareStatus');
   if (!shareBtn || !shareStatus) return;
+  let toastTimer = 0;
+  const clearToast = () => {
+    clearTimeout(toastTimer);
+    shareStatus.classList.remove('is-visible');
+  };
+  document.querySelector('dialog')?.addEventListener('close', clearToast);
   shareBtn.onclick = async () => {
     const lang = document.documentElement.lang;
     const words = messages[lang] || messages.en;
     const title = (typeof homeNames !== 'undefined' && homeNames[lang]) || document.title || 'Sound meter';
-    const shareUrl = location.origin + location.pathname;
+    const shareUrl = location.origin + location.pathname.replace(/\/index\.html$/, '/');
     const showStatus = key => {
+      clearTimeout(toastTimer);
       shareStatus.dataset.text = key;
       shareStatus.textContent = words[key];
+      shareStatus.classList.add('is-visible');
+      toastTimer = setTimeout(() => {
+        shareStatus.classList.remove('is-visible');
+      }, 1800);
     };
     if (typeof navigator.share === 'function') {
       try {

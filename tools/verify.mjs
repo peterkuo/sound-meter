@@ -49,8 +49,34 @@ test('one portable file with same version and full license', () => {
 
 test('R053 share button placed at top of Help dialog, omitted from offline HTML', () => {
   const page = read('index.html');
-  assert.match(page, /<dialog\b[^>]*>[\s\S]*?<form method="dialog">[\s\S]*?<\/form>\s*<!-- web:share -->\s*<div class="share-row">\s*<button id="share" type="button" data-text="share">/);
+  assert.match(page, /<dialog\b[^>]*>[\s\S]*?<form method="dialog">[\s\S]*?<\/form>\s*<!-- web:share -->\s*<div class="share-row">\s*<button id="share" type="button">[\s\S]*?data-text="share"/);
   assert.doesNotMatch(read('offline.html'), /id="share"/);
+});
+
+test('R2 baseline: Open Graph, design tokens, reduced motion, recovery, schemaVersion and CI', () => {
+  const page = read('index.html');
+  const css = read('style.css');
+  const app = read('app.js');
+  for (const tag of ['property="og:type" content="website"', 'property="og:title"', 'property="og:description"', 'property="og:url"', 'property="og:image"']) {
+    assert.ok(page.includes(tag), 'Missing ' + tag);
+  }
+  for (const token of ['--bg:', '--surface:', '--ink:', '--accent:', '--line:', '--radius:', '--tap-min:']) {
+    assert.ok(css.includes(token), 'Missing token ' + token);
+  }
+  assert.match(css, /:focus-visible/);
+  assert.match(css, /@media \(prefers-reduced-motion:\s*reduce\)/);
+  assert.ok(page.includes('id="recovery"'));
+  assert.match(app, /schemaVersion\s*=\s*1/);
+  assert.match(app, /JSON\.parse/);
+  assert.match(app, /addEventListener\('error'/);
+  assert.match(app, /addEventListener\('unhandledrejection'/);
+  assert.match(app, /event\.key === '\?'/);
+  assert.match(read('site.js'), /1800/);
+  assert.ok(existsSync('.github/workflows/verify.yml'));
+  assert.ok(existsSync('tools/smoke.mjs'));
+  assert.match(read('tools/preview.mjs'), /export function isAllowedPreviewFile/);
+  assert.match(read('.github/workflows/verify.yml'), /node --test tools\/verify\.mjs/);
+  assert.match(read('.github/workflows/verify.yml'), /node tools\/smoke\.mjs/);
 });
 
 test('R042 attribution beside version and directory link at bottom of Help', () => {

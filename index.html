@@ -6,10 +6,15 @@
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#e8e6df">
   <meta name="description" content="Estimate ambient sound in decibels with a live needle, average and maximum on your phone, tablet or desktop. Audio stays on your device.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sound meter · Sound level meter">
+  <meta property="og:description" content="Estimate ambient sound in decibels with a live needle, average and maximum on your phone, tablet or desktop. Audio stays on your device.">
   <title>Sound meter · Sound level meter</title>
   <meta name="apple-mobile-web-app-title" content="Sound meter">
   <meta name="application-name" content="Sound meter">
   <!-- web:head -->
+  <meta property="og:url" content="https://peterkuo.github.io/sound-meter/">
+  <meta property="og:image" content="https://peterkuo.github.io/sound-meter/icons/app-512.png">
   <link rel="canonical" href="https://peterkuo.github.io/sound-meter/">
   <link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/sound-meter/">
   <link rel="alternate" hreflang="en" href="https://peterkuo.github.io/sound-meter/?lang=en">
@@ -66,7 +71,11 @@
           <linearGradient id="cap" x2=".2" y2="1">
             <stop stop-color="#53544e"/><stop offset="1" stop-color="#242621"/>
           </linearGradient>
+          <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+          </linearGradient>
         </defs>
+        <path class="glass-sheen" d="M36 122 Q200 10 364 122 Q200 66 36 122Z" fill="url(#sheen)"/>
         <g id="scale"></g>
         <text x="200" y="134" class="unit">dB</text>
         <g id="needle" transform="rotate(-75 200 192)">
@@ -112,8 +121,8 @@
     </form>
     <!-- web:share -->
     <div class="share-row">
-      <button id="share" type="button" data-text="share">Share this app</button>
-      <span id="shareStatus" role="status"></span>
+      <button id="share" type="button"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span data-text="share">Share this app</span></button>
+      <span id="shareStatus" class="toast" role="status" aria-live="polite"></span>
     </div>
     <!-- /web:share -->
     <div class="guide-section" data-rich="usage"></div>
@@ -154,5 +163,12 @@
       <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">View more apps by TaiOne ↗</a>
     </footer>
   </dialog>
+  <div id="recovery" class="recovery" role="alert" hidden>
+    <p id="recoveryText">Something went wrong. You can reload or reset settings.</p>
+    <div class="recovery-actions">
+      <button id="recoveryReload" type="button">Reload</button>
+      <button id="recoveryReset" type="button">Reset settings</button>
+    </div>
+  </div>
 </body>
 </html>

@@ -1,5 +1,23 @@
 # sound-meter 接手紀錄
 
+## v014 R2 規範升級、UI 打磨、OG 預覽卡與 CI（2026-12-25）
+
+- **版號與封存**：依 `webapp-kit` 最新規範（`d6540e5`）由 `v013` 編至 `v014`（`version.js`），重建 `offline.html`（`node tools/offline.mjs`），並以 `node tools/history.mjs 1892dd6f69c31efe7e765002e2a119ea108db7b0` 將 `v013` 封存至 `history/v013.html`（更新 `history/index.json`）。成熟工具無 `Beta` 標記。
+- **四層知識庫**：[KNOWLEDGE.md](KNOWLEDGE.md) 升級為四層結構（願景／憲法／真人原話 → 給人看的技術真相與決策依據 → 核心決策與踩坑解法 → 近期收件區），併入 `v013`–`v014` 決策（全文 < 100 行）。
+- **防禦性前端與穩健性**：
+  - `app.js` 新增 `webSoundMeter.meta`（`schemaVersion: 1`）與安全 `JSON.parse` 降級；讀到損毀 JSON 或異常 `offset`（如非數字）安全回退預設值不白屏，且完整保留既有 `webSoundMeter.language`、`webSoundMeter.offset` 與 `localStorage.getItem/setItem/removeItem(` 隔離相容性。
+  - `index.html`、`app.js`、`style.css` 新增全域 `error` / `unhandledrejection` 友善逃生橫幅（`#recovery`），提供 18 語系「重新載入」與「重設設定」自救按鈕（正常載入完全隱藏）。
+  - 維持零外部執行期 CDN 依賴（Zero CDN Drift）；`README.md` 同步註記 `schemaVersion` 偏好鍵。
+- **系列一致性與 UI／互動打磨**：
+  - `style.css` 導入共用 CSS Design Tokens（`--bg`、`--surface`、`--ink`、`--muted`、`--accent`、`--accent-2`、`--line`、`--radius`、`--tap-min: 44px`、`--focus-ring`）、`:focus-visible`、完整 `@media (prefers-reduced-motion: reduce)`（含 `#needle { transition: none !important }`）、`@media (hover: hover)` 桌面微回饋、`dialog` `overscroll-behavior: contain` 與黏頂標題分隔線、`Ctrl+S · ⌘S` 按鍵徽章、頁尾連結 `44px` 觸控高度。
+  - **WCAG AA 對比度修正**：`.author-by` `#73726a`（4.28:1）加深為 `#595850`（6.33:1）；`#toggle` 主按鍵白字底色由 `#df683b`→`#ca4f21`（頂部 3.40:1）調整為 `#c54b1d`→`#aa3a11`（4.77–6.32:1），保留暖橘實體硬體質感。
+  - **既有樣式 Bug 修正**：`.trim button` 原參照僅定義於 `.actions` 的 `var(--height)` 導致尺寸未定，已改為明確 `52×52px` 圓形微調鈕；錶面 SVG 補上極淡玻璃反光弧（`#sheen`）。
+  - **微互動與 R053 分享鍵**：`#share`（維持「？」說明頁頂端、離線單檔省略）加入分享圖示 SVG，回饋 `#shareStatus` 升級為 `<dialog>` 頂層 `position: fixed` 藥丸浮動 Toast（零擠動版面、1.8 秒自動淡出），分享網址將 `/index.html` 正規化為 `/`；補齊 `?` 快捷鍵開說明、`Esc` 關說明、`Ctrl/⌘+S` 下載離線單檔。
+  - **Open Graph**：補齊 `og:type`、`og:title`、`og:description`，並於 `<!-- web:head -->` 內補齊 `og:url` 與 `og:image`（離線單檔仍零正式站網址）。
+- **GitHub Actions CI**：重構 `tools/preview.mjs` 匯出 `isAllowedPreviewFile` 並保留直接執行相容性；新增 `tools/smoke.mjs`（Silent-on-Pass、支援桌面／手機／離線與 `--url`）與 `.github/workflows/verify.yml`（push `main` 後執行靜態驗證、Playwright 煙霧測試與線上 Pages 巡檢）。
+- **驗證結果**：全 `.js`/`.mjs` `node --check` 通過；`node --test tools/verify.mjs` **23/23 通過**（含 `history.test.mjs`、`v013` 封存驗證、R2 靜態基準檢查）；無頭 Edge Playwright 驗證合成音（1 kHz RMS 0.01 → ~60 dB）測量／暫停／歸零、`?` 開說明、`#share` 浮動 Toast（零擠動＋1.8s 自動淡出）、`trim 52×52`、`Esc` 關閉、`localStorage` 重整還原、損毀 JSON 安全修復、`unhandledrejection` 觸發 `#recovery` 並重設清除、桌面 `1280x800`／手機 `390x844`／窄螢幕 `320x568`（`ar` RTL）／橫向 `844x390` 無溢位且頁首無重疊、`prefers-reduced-motion: reduce` 生效、`file://` `offline.html` 正常，除刻意注入的 `synthetic` 拒絕外 0 筆錯誤與失敗請求。
+- **待辦與限制**：本輪依協調者規則未修改 `webApps` 公開清單（待協調者統一同步至 `v014`）；先前本機 DNS 對 `peterkuo.github.io` 逾時限制與實機 Safari／Chrome、macOS `⌘S`、18 語系母語校對仍待後續驗收；GitHub Actions `verify.yml` 首次雲端結果待 push 後確認。
+
 ## v013 R053 分享鍵、R034 說明分段粗體、R037 清單入口與穩定性修補（2026-12-25）
 
 - **版號與發布**：依 `publishing.md` 由 `v012` 編至 `v013`（`version.js`），重建 `offline.html`（`node tools/offline.mjs`），以 `7fcf09f` 提交功能修補，並經 `node tools/publish.mjs` 封存 `v012` 至 `history/v012.html`（`history/index.json` 更新）、產生發布提交 `c3cc8500620e27aa93d18c67f451139ae2bd3789` 推送至 `origin/main`（`git ls-remote` 已核對相符）。

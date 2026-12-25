@@ -26,7 +26,7 @@ Use **? → Adjust reading** to add the difference from a reference meter at a s
 
 ## Privacy, languages and offline use
 
-Audio is processed locally in memory. The app never records or uploads audio. Readings last until reset or reload. Only language and adjustment preferences use local storage.  [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) logs visitor IP addresses for security.
+Audio is processed locally in memory. The app never records or uploads audio. Readings last until reset or reload. Only language, adjustment and schema version preferences use local storage.  [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) logs visitor IP addresses for security.
 
 The globe offers 18 languages. Automatic uses your browser’s primary language and falls back to English. A URL such as [Japanese](https://peterkuo.github.io/sound-meter/?lang=ja) overrides saved preferences for that visit.
 

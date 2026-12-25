@@ -1164,3 +1164,96 @@ for (const [code, labels] of Object.entries({
     "limits": "**เข็ม** แสดงระดับเสียงปัจจุบัน **สูงสุด** เก็บค่าสูงสุดที่ปรับเรียบ และ **เฉลี่ย** คำนวณจากพลังงานเสียง\n\nค่าเหล่านี้เป็นเพียง **ค่าประมาณ** ตามไมโครโฟน **ไม่เหมาะสำหรับตัดสินใจด้านความปลอดภัย**"
   }
 })) Object.assign(messages[code], labels);
+
+for (const [code, labels] of Object.entries({
+  "en": {
+    "errorTitle": "Something went wrong. You can reload or reset settings.",
+    "errorReload": "Reload",
+    "errorReset": "Reset settings"
+  },
+  "zh-TW": {
+    "errorTitle": "發生未預期的錯誤，可重新載入或重設設定。",
+    "errorReload": "重新載入",
+    "errorReset": "重設設定"
+  },
+  "zh-CN": {
+    "errorTitle": "发生意外错误，可重新加载或重置设置。",
+    "errorReload": "重新加载",
+    "errorReset": "重置设置"
+  },
+  "ja": {
+    "errorTitle": "予期しないエラーが発生しました。再読み込みまたは設定のリセットをお試しください。",
+    "errorReload": "再読み込み",
+    "errorReset": "設定をリセット"
+  },
+  "ko": {
+    "errorTitle": "예기치 않은 오류가 발생했습니다. 새로 고치거나 설정을 초기화할 수 있습니다.",
+    "errorReload": "새로 고침",
+    "errorReset": "설정 초기화"
+  },
+  "es": {
+    "errorTitle": "Ocurrió un error inesperado. Puedes recargar o restablecer la configuración.",
+    "errorReload": "Recargar",
+    "errorReset": "Restablecer ajustes"
+  },
+  "pt": {
+    "errorTitle": "Ocorreu um erro inesperado. Você pode recarregar ou redefinir as configurações.",
+    "errorReload": "Recarregar",
+    "errorReset": "Redefinir ajustes"
+  },
+  "fr": {
+    "errorTitle": "Une erreur inattendue s’est produite. Vous pouvez recharger ou réinitialiser les réglages.",
+    "errorReload": "Recharger",
+    "errorReset": "Réinitialiser"
+  },
+  "de": {
+    "errorTitle": "Ein unerwarteter Fehler ist aufgetreten. Du kannst neu laden oder die Einstellungen zurücksetzen.",
+    "errorReload": "Neu laden",
+    "errorReset": "Einstellungen zurücksetzen"
+  },
+  "it": {
+    "errorTitle": "Si è verificato un errore imprevisto. Puoi ricaricare o reimpostare le preferenze.",
+    "errorReload": "Ricarica",
+    "errorReset": "Reimposta"
+  },
+  "ru": {
+    "errorTitle": "Произошла непредвиденная ошибка. Можно перезагрузить страницу или сбросить настройки.",
+    "errorReload": "Перезагрузить",
+    "errorReset": "Сбросить настройки"
+  },
+  "tr": {
+    "errorTitle": "Beklenmeyen bir hata oluştu. Sayfayı yenileyebilir veya ayarları sıfırlayabilirsiniz.",
+    "errorReload": "Yenile",
+    "errorReset": "Ayarları sıfırla"
+  },
+  "ar": {
+    "errorTitle": "حدث خطأ غير متوقع. يمكنك إعادة التحميل أو إعادة ضبط الإعدادات.",
+    "errorReload": "إعادة التحميل",
+    "errorReset": "إعادة ضبط الإعدادات"
+  },
+  "hi": {
+    "errorTitle": "कुछ गलत हो गया। आप पृष्ठ रीलोड या सेटिंग रीसेट कर सकते हैं।",
+    "errorReload": "रीलोड करें",
+    "errorReset": "सेटिंग रीसेट करें"
+  },
+  "bn": {
+    "errorTitle": "অপ্রত্যাশিত ত্রুটি হয়েছে। আপনি পুনরায় লোড বা সেটিংস রিসেট করতে পারেন।",
+    "errorReload": "পুনরায় লোড",
+    "errorReset": "সেটিংস রিসেট"
+  },
+  "id": {
+    "errorTitle": "Terjadi kesalahan tak terduga. Anda dapat memuat ulang atau mengatur ulang setelan.",
+    "errorReload": "Muat ulang",
+    "errorReset": "Reset setelan"
+  },
+  "vi": {
+    "errorTitle": "Đã xảy ra lỗi ngoài ý muốn. Bạn có thể tải lại hoặc đặt lại cài đặt.",
+    "errorReload": "Tải lại",
+    "errorReset": "Đặt lại cài đặt"
+  },
+  "th": {
+    "errorTitle": "เกิดข้อผิดพลาดที่ไม่คาดคิด คุณสามารถโหลดใหม่หรือรีเซ็ตการตั้งค่าได้",
+    "errorReload": "โหลดใหม่",
+    "errorReset": "รีเซ็ตการตั้งค่า"
+  }
+})) Object.assign(messages[code], labels);

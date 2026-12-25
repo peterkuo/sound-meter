@@ -5,13 +5,37 @@ const language = el('language');
 const dialog = document.querySelector('dialog');
 const storageKey = 'webSoundMeter.language';
 const trimKey = 'webSoundMeter.offset';
+const metaKey = 'webSoundMeter.meta';
+const schemaVersion = 1;
 let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
 let offset = 0, t;
+function readMeta() {
+  try {
+    const raw = localStorage.getItem(metaKey);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+function saveMeta() {
+  try {
+    localStorage.setItem(metaKey, JSON.stringify({ schemaVersion }));
+  } catch {}
+}
+const existingMeta = readMeta();
 try {
   choice ||= matchLanguage(localStorage.getItem(storageKey));
-  const saved = Number(localStorage.getItem(trimKey));
-  if (Number.isInteger(saved) && Math.abs(saved) <= 30) offset = saved;
+  const rawOffset = localStorage.getItem(trimKey);
+  if (rawOffset !== null && rawOffset.trim() !== '') {
+    const saved = Number(rawOffset);
+    if (Number.isInteger(saved) && Math.abs(saved) <= 30) offset = saved;
+  }
 } catch {}
+if (!existingMeta || existingMeta.schemaVersion !== schemaVersion) {
+  saveMeta();
+}
 el('version').textContent = RELEASE;
 language.add(new Option('', 'auto'));
 for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name,code));
@@ -51,6 +75,9 @@ function translate() {
   for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
   for (const node of document.querySelectorAll('[data-rich]')) renderRichText(node, t[node.dataset.rich]);
   el('moreApps').setAttribute('aria-label', t.moreAppsLabel);
+  if (el('recoveryText')) el('recoveryText').textContent = t.errorTitle;
+  if (el('recoveryReload')) el('recoveryReload').textContent = t.errorReload;
+  if (el('recoveryReset')) el('recoveryReset').textContent = t.errorReset;
   render();
 }
 language.onchange = () => {
@@ -59,18 +86,34 @@ language.onchange = () => {
     if (choice) localStorage.setItem(storageKey, choice);
     else localStorage.removeItem(storageKey);
   } catch {}
+  saveMeta();
   const url = new URL(location.href);
   url.searchParams.delete('lang');
   try { history.replaceState(null,'',url); } catch {}
   translate();
 };
 window.addEventListener('languagechange',()=>{ if (!choice) translate(); });
-el('help').onclick = () => {
+function openHelp() {
   const shareStatus = el('shareStatus');
-  if (shareStatus) { delete shareStatus.dataset.text; shareStatus.textContent = ''; }
+  if (shareStatus) {
+    shareStatus.classList.remove('is-visible');
+    delete shareStatus.dataset.text;
+    shareStatus.textContent = '';
+  }
   dialog.showModal();
   dialog.scrollTop = 0;
-};
+}
+el('help').onclick = openHelp;
+document.addEventListener('keydown', event => {
+  if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+  const tag = event.target?.tagName || '';
+  if (event.key === '?' && !/^(INPUT|TEXTAREA|SELECT)$/.test(tag) && !dialog.open) {
+    event.preventDefault();
+    openHelp();
+  } else if (event.key === 'Escape' && dialog.open) {
+    dialog.close();
+  }
+});
 
 function point(db, r) {
   const a = (db - 70) * 1.32 * Math.PI / 180;
@@ -147,6 +190,7 @@ function render() {
 function adjust(step) {
   offset = Math.max(-30, Math.min(30, offset + step));
   try { localStorage.setItem(trimKey, String(offset)); } catch {}
+  saveMeta();
   render();
 }
 el('minus').onclick = () => adjust(-1);
@@ -236,5 +280,26 @@ el('reset').onclick = () => {
 };
 document.addEventListener('visibilitychange',()=>{ if (document.hidden && session) stop(); });
 window.addEventListener('pagehide',()=>{ if (session) stop(); });
+function showRecovery() {
+  const box = el('recovery');
+  if (!box) return;
+  el('recoveryText').textContent = (t && t.errorTitle) || 'Something went wrong. You can reload or reset settings.';
+  el('recoveryReload').textContent = (t && t.errorReload) || 'Reload';
+  el('recoveryReset').textContent = (t && t.errorReset) || 'Reset settings';
+  box.hidden = false;
+}
+el('recoveryReload')?.addEventListener('click', () => location.reload());
+el('recoveryReset')?.addEventListener('click', () => {
+  try {
+    localStorage.removeItem(storageKey);
+    localStorage.removeItem(trimKey);
+    localStorage.removeItem(metaKey);
+  } catch {}
+  location.reload();
+});
+window.addEventListener('error', event => {
+  if (event?.message && !/ResizeObserver loop/i.test(event.message)) showRecovery();
+});
+window.addEventListener('unhandledrejection', () => showRecovery());
 drawFace();
 translate();
