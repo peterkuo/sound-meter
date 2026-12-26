@@ -99,6 +99,8 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     hint.dataset.text = 'updates';
     hint.textContent = messages[document.documentElement.lang].updates;
   }
+  const installGuide = document.getElementById('installGuide');
+  if (installedMode && installGuide) installGuide.open = true;
   button.hidden = !installedMode;
   button.onclick = async () => {
     if (button.disabled) return;
@@ -165,18 +167,20 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     id: 'Hanya kunjungan halaman daring', vi: 'Chỉ đếm lượt xem trực tuyến', th: 'นับเฉพาะการเข้าชมหน้าออนไลน์'
   };
   function notice() {
-    const status = document.getElementById('updateStatus');
-    if (!status) return;
+    const footer = document.querySelector('dialog footer');
+    if (!footer) return;
     const note = document.createElement('small');
     note.dir = 'auto';
     note.style.display = 'block';
     note.style.overflowWrap = 'anywhere';
     function translate() {
       const lang = document.documentElement.lang.replace(/^zh-Hant.*$/, 'zh-TW').replace(/^zh-Hans.*$/, 'zh-CN');
-      note.textContent = (labels[lang] || labels.en) + ' · GoatCounter';
+      note.textContent = labels[lang] || labels.en;
     }
     translate();
-    status.after(note);
+    const author = footer.querySelector('[data-text="author"]');
+    if (author) author.after(note);
+    else footer.prepend(note);
     new MutationObserver(translate).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', notice, {once:true});

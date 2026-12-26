@@ -1,5 +1,13 @@
 # sound-meter 接手紀錄
 
+## v015 Wave3 產品評審 Top 3 修繕（2026-12-26）
+
+- **版號與離線重建**：依 [REVIEW.md](REVIEW.md) 評審意見由 `v014` 編至 `v015`（`version.js`），執行 `node tools/offline.mjs` 重建 `offline.html`（維持離線單檔 100% 獨立可用）。
+- **Top 1 `#reset` 3 秒 Undo 防線**：`index.html`、`style.css`、`app.js` 新增底部浮動 `#undoToast`（3 秒自動淡出，零擠動主版面）。點擊 `#reset` 清除統計時暫存上一份 `meter` 實例，3 秒內點擊「復原（Undo）」即可完整救回先前的 `Average`、`Max`、`Time`（測量中亦自動銜接 `meter.resume()`），杜絕單手誤觸清統計；同步補齊 18 語系 `cleared`、`undo` 鍵值，離線單檔同享。
+- **Top 2 「？」說明視窗減負與收斂**：`index.html` 將 `#update`、`browserUpdates`、`#updateStatus`、`#offline`、`downloadHelp` 與 `iPhone / iPad`、`Android` 安裝步驟收進 `<details id="installGuide">`（18 語系 `installTitle`；已安裝主畫面模式自動展開以利更新）；`style.css` 改以 `@media (hover: hover) and (pointer: fine)` 僅在桌面顯示 `Ctrl+S · ⌘S` 鍵帽徽章；`site.js` 將頁面瀏覽小字移至 `dialog footer` 並移除突兀的 `· GoatCounter` 技術供應商字樣。
+- **Top 3 儀表體感與快捷鍵升級**：`style.css` 將 `#needle` 過渡由 `.14s linear` 調整為 `.08s ease-out` 減少雙重阻尼感，並鎖定 `#status` 最小高度為 `3.2em` 防長語系折行微跳；`.dial` SVG 新增隨 `Max` 角度移動的紅色倒三角峰值駐留標記 `#peakMarker`（無測量或歸零時隱藏、Undo 復原即時歸位、`prefers-reduced-motion` 同步關閉過渡）；`app.js` 補上全域 `Space` 快捷鍵（非輸入框／非按鈕焦點／未開說明視窗時觸發 `#toggle`）。
+- **驗證結果**：`node --check` 全 JS 通過；`node --test tools/verify.mjs` **24/24 通過**（新增 `v015 REVIEW Top 3` 檢核）；`node C:\projects\webApp\webapp-kit\tools\stability-lint.mjs sound-meter` 0 error / 0 warn；`node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs sound-meter` **5/5 gates 通過**。
+
 ## v014 R2 規範升級、UI 打磨、OG 預覽卡與 CI（2026-12-25）
 
 - **版號與封存**：依 `webapp-kit` 最新規範（`d6540e5`）由 `v013` 編至 `v014`（`version.js`），重建 `offline.html`（`node tools/offline.mjs`），並以 `node tools/history.mjs 1892dd6f69c31efe7e765002e2a119ea108db7b0` 將 `v013` 封存至 `history/v013.html`（更新 `history/index.json`）。成熟工具無 `Beta` 標記。

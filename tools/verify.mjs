@@ -79,6 +79,24 @@ test('R2 baseline: Open Graph, design tokens, reduced motion, recovery, schemaVe
   assert.match(read('.github/workflows/verify.yml'), /node tools\/smoke\.mjs/);
 });
 
+test('v015 REVIEW Top 3: reset undo toast, installGuide fold, peak marker, Space shortcut and desktop-only keycap', () => {
+  const page = read('index.html');
+  const css = read('style.css');
+  const app = read('app.js');
+  const site = read('site.js');
+  assert.ok(page.includes('id="undoToast"') && page.includes('id="undoReset"'));
+  assert.ok(page.includes('id="peakMarker"'));
+  assert.match(page, /<details id="installGuide">[\s\S]*?data-text="installTitle"[\s\S]*?id="offline"[\s\S]*?<\/details>/);
+  assert.match(css, /@media \(hover:\s*hover\) and \(pointer:\s*fine\)\s*\{\s*#offline small\s*\{\s*display:\s*inline/);
+  assert.match(css, /#needle\s*\{[^}]*transition:\s*transform\s+\.08s\s+ease-out/);
+  assert.match(app, /showUndo/);
+  assert.match(app, /event\.code === 'Space'/);
+  assert.doesNotMatch(site, /· GoatCounter/);
+  assert.ok(read('offline.html').includes('id="undoToast"'));
+  assert.ok(read('offline.html').includes('id="peakMarker"'));
+  assert.doesNotMatch(read('offline.html'), /id="installGuide"/);
+});
+
 test('R042 attribution beside version and directory link at bottom of Help', () => {
   const page = read('index.html');
   assert.match(page, /<span class="stamp" dir="ltr"><small id="version"><\/small> <span class="author-by">by TaiOne<\/span><\/span>/);

@@ -110,6 +110,10 @@ document.addEventListener('keydown', event => {
   if (event.key === '?' && !/^(INPUT|TEXTAREA|SELECT)$/.test(tag) && !dialog.open) {
     event.preventDefault();
     openHelp();
+  } else if ((event.code === 'Space' || event.key === ' ') && !dialog.open &&
+      !/^(INPUT|TEXTAREA|SELECT|BUTTON|A|SUMMARY)$/.test(tag)) {
+    event.preventDefault();
+    el('toggle').click();
   } else if (event.key === 'Escape' && dialog.open) {
     dialog.close();
   }
@@ -162,6 +166,26 @@ function showDigits(text) {
 
 let meter = createMeter();
 let session = null, message = 'privacy';
+let undoSnapshot = null, undoTimer = 0;
+function clearUndo() {
+  clearTimeout(undoTimer);
+  undoTimer = 0;
+  undoSnapshot = null;
+  const toast = el('undoToast');
+  if (toast) {
+    toast.classList.remove('is-visible');
+    toast.hidden = true;
+  }
+}
+function showUndo(snapshot) {
+  clearTimeout(undoTimer);
+  undoSnapshot = snapshot;
+  const toast = el('undoToast');
+  if (!toast) return;
+  toast.hidden = false;
+  requestAnimationFrame(() => toast.classList.add('is-visible'));
+  undoTimer = setTimeout(clearUndo, 3000);
+}
 function setText(id, value) {
   const node = el(id);
   if (node.textContent !== value) node.textContent = value;
@@ -177,6 +201,16 @@ function render() {
   el('elapsed').classList.toggle('hours',duration >= 3600);
   const angle = !duration || noSignal ? -75 : 1.32 * (Math.max(20,Math.min(120,current)) - 70);
   el('needle').style.transform = 'rotate(' + angle + 'deg)';
+  const peakMarker = el('peakMarker');
+  if (peakMarker) {
+    if (!duration || !Number.isFinite(maximum)) {
+      peakMarker.setAttribute('hidden', '');
+    } else {
+      peakMarker.removeAttribute('hidden');
+      const peakAngle = 1.32 * (Math.max(20, Math.min(120, maximum)) - 70);
+      peakMarker.style.transform = 'rotate(' + peakAngle + 'deg)';
+    }
+  }
   el('reset').disabled = !duration;
   const action = session ? (session.stream ? 'pause' : 'cancel') : duration ? 'resume' : 'start';
   if (el('toggle').dataset.mode !== action) el('toggle').dataset.mode = action;
@@ -274,10 +308,24 @@ async function start() {
 }
 el('toggle').onclick = () => session ? stop() : start();
 el('reset').onclick = () => {
+  if (!meter.read().duration) return;
+  const previousMeter = meter;
   meter = createMeter();
   if (!session) message = 'privacy';
   render();
+  showUndo(previousMeter);
 };
+el('undoReset')?.addEventListener('click', () => {
+  if (!undoSnapshot) return;
+  meter = undoSnapshot;
+  if (session) {
+    meter.resume();
+  } else {
+    message = meter.read().duration ? 'held' : 'privacy';
+  }
+  clearUndo();
+  render();
+});
 document.addEventListener('visibilitychange',()=>{ if (document.hidden && session) stop(); });
 window.addEventListener('pagehide',()=>{ if (session) stop(); });
 function showRecovery() {

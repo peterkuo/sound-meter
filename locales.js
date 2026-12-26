@@ -1257,3 +1257,96 @@ for (const [code, labels] of Object.entries({
     "errorReset": "รีเซ็ตการตั้งค่า"
   }
 })) Object.assign(messages[code], labels);
+
+for (const [code, labels] of Object.entries({
+  "en": {
+    "cleared": "Readings cleared.",
+    "undo": "Undo",
+    "installTitle": "Install & offline use"
+  },
+  "zh-TW": {
+    "cleared": "已清除統計。",
+    "undo": "復原",
+    "installTitle": "安裝與離線使用"
+  },
+  "zh-CN": {
+    "cleared": "已清除统计。",
+    "undo": "撤销",
+    "installTitle": "安装与离线使用"
+  },
+  "ja": {
+    "cleared": "記録をリセットしました。",
+    "undo": "元に戻す",
+    "installTitle": "インストールとオフライン利用"
+  },
+  "ko": {
+    "cleared": "측정 기록을 초기화했습니다.",
+    "undo": "실행 취소",
+    "installTitle": "설치 및 오프라인 사용"
+  },
+  "es": {
+    "cleared": "Lecturas borradas.",
+    "undo": "Deshacer",
+    "installTitle": "Instalación y uso sin conexión"
+  },
+  "pt": {
+    "cleared": "Leituras limpas.",
+    "undo": "Desfazer",
+    "installTitle": "Instalação e uso offline"
+  },
+  "fr": {
+    "cleared": "Mesures effacées.",
+    "undo": "Annuler",
+    "installTitle": "Installation et usage hors ligne"
+  },
+  "de": {
+    "cleared": "Messwerte gelöscht.",
+    "undo": "Rückgängig",
+    "installTitle": "Installation & Offline-Nutzung"
+  },
+  "it": {
+    "cleared": "Letture azzerate.",
+    "undo": "Annulla",
+    "installTitle": "Installazione e uso offline"
+  },
+  "ru": {
+    "cleared": "Показания сброшены.",
+    "undo": "Отменить",
+    "installTitle": "Установка и работа офлайн"
+  },
+  "tr": {
+    "cleared": "Ölçümler temizlendi.",
+    "undo": "Geri al",
+    "installTitle": "Kurulum ve çevrimdışı kullanım"
+  },
+  "ar": {
+    "cleared": "تم مسح القراءات.",
+    "undo": "تراجع",
+    "installTitle": "التثبيت والاستخدام دون إنترنت"
+  },
+  "hi": {
+    "cleared": "रीडिंग साफ़ की गई।",
+    "undo": "पूर्ववत करें",
+    "installTitle": "इंस्टॉल और ऑफ़लाइन उपयोग"
+  },
+  "bn": {
+    "cleared": "পরিমাপ মুছে ফেলা হয়েছে।",
+    "undo": "পূর্বাবস্থায় ফেরান",
+    "installTitle": "ইনস্টল ও অফলাইন ব্যবহার"
+  },
+  "id": {
+    "cleared": "Pembacaan dihapus.",
+    "undo": "Urungkan",
+    "installTitle": "Pemasangan & penggunaan luring"
+  },
+  "vi": {
+    "cleared": "Đã xóa kết quả.",
+    "undo": "Hoàn tác",
+    "installTitle": "Cài đặt & dùng ngoại tuyến"
+  },
+  "th": {
+    "cleared": "ล้างค่าการวัดแล้ว",
+    "undo": "เลิกทำ",
+    "installTitle": "การติดตั้งและการใช้งานออฟไลน์"
+  }
+})) Object.assign(messages[code], labels);

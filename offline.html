@@ -130,7 +130,10 @@ select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; fo
 .dial .unit { font: 500 18px Arial, sans-serif; fill: #595b53 }
 .glass-sheen { pointer-events: none }
 #needle, .pivot { filter: drop-shadow(1px 2px 1.4px #3a281944) }
-#needle { transform-origin: 200px 192px; transition: transform .14s linear }
+#needle { transform-origin: 200px 192px; transition: transform .08s ease-out }
+#peakMarker { transform-origin: 200px 192px; transition: transform .12s ease-out }
+#peakMarker polygon { fill: var(--accent) }
+#peakMarker[hidden] { display: none }
 .display {
   grid-area: display;
   margin-top: var(--gap);
@@ -208,7 +211,7 @@ button:disabled svg, .trim button:disabled { opacity: .45 }
   margin: calc(var(--gap) * .82) 0 0;
   display: grid;
   align-items: center;
-  min-height: 2.8em;
+  min-height: 3.2em;
   font-size: clamp(13px, 1.85svh, 16px);
   line-height: 1.4;
   text-align: center;
@@ -252,6 +255,7 @@ summary { display: list-item }
 }
 #offline span { text-decoration: underline; text-underline-offset: 3px }
 #offline small {
+  display: none;
   font: 500 12px/1.3 ui-monospace, monospace;
   color: var(--muted);
   background: #f1efe7;
@@ -259,6 +263,9 @@ summary { display: list-item }
   border-radius: 6px;
   padding: 2px 7px;
   white-space: nowrap;
+}
+@media (hover: hover) and (pointer: fine) {
+  #offline small { display: inline }
 }
 .trim { gap: 20px; margin: 14px 0 22px }
 .trim button { width: 52px; height: 52px; font-size: 24px; line-height: 1; color: var(--ink) }
@@ -297,6 +304,26 @@ footer a { display: inline-flex; align-items: center; min-height: var(--tap-min)
   transition: opacity .2s ease, transform .2s ease;
 }
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0) }
+.undo-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 6px 16px;
+  pointer-events: auto;
+}
+.undo-toast[hidden] { display: none }
+.undo-toast button {
+  min-width: auto;
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.undo-toast button:active { filter: brightness(.92) }
 .guide-section p { margin: .55em 0 .95em }
 .guide-section strong { color: #222820 }
 #moreApps { font-weight: 600; text-decoration: underline; text-underline-offset: 3px }
@@ -338,6 +365,7 @@ pre { white-space: pre-wrap; font-size: 13px }
   #toggle:hover { filter: brightness(1.05) }
   #reset:hover:enabled, .trim button:hover:enabled { filter: brightness(.97) }
   #share:hover { background: #dde6da }
+  .undo-toast button:hover { filter: brightness(1.08) }
   #update:hover:enabled { filter: brightness(1.08) }
   #offline:hover span, #moreApps:hover, footer a:hover { opacity: .82 }
 }
@@ -400,7 +428,7 @@ pre { white-space: pre-wrap; font-size: 13px }
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  #needle { transition: none !important }
+  #needle, #peakMarker { transition: none !important }
 }
 
 #update[hidden] { display: none }
@@ -467,6 +495,9 @@ pre { white-space: pre-wrap; font-size: 13px }
         <path class="glass-sheen" d="M36 122 Q200 10 364 122 Q200 66 36 122Z" fill="url(#sheen)"/>
         <g id="scale"></g>
         <text x="200" y="134" class="unit">dB</text>
+        <g id="peakMarker" class="peak-marker" transform="rotate(-75 200 192)" hidden>
+          <polygon points="200,20 195.5,11 204.5,11"/>
+        </g>
         <g id="needle" transform="rotate(-75 200 192)">
           <path d="M197.1 199 199.2 19 Q200 17 200.8 19 L202.9 199Z" fill="#df5526"/>
         </g>
@@ -546,6 +577,10 @@ SOFTWARE.</pre></details>
       <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">View more apps by TaiOne ↗</a>
     </footer>
   </dialog>
+  <div id="undoToast" class="toast undo-toast" role="status" aria-live="polite" hidden>
+    <span id="undoText" data-text="cleared">Readings cleared.</span>
+    <button id="undoReset" type="button" data-text="undo">Undo</button>
+  </div>
   <div id="recovery" class="recovery" role="alert" hidden>
     <p id="recoveryText">Something went wrong. You can reload or reset settings.</p>
     <div class="recovery-actions">
@@ -554,7 +589,7 @@ SOFTWARE.</pre></details>
     </div>
   </div>
 <script>
-const RELEASE = 'v014';
+const RELEASE = 'v015';
 </script>
 <script>
 'use strict';
@@ -1816,6 +1851,99 @@ for (const [code, labels] of Object.entries({
     "errorReset": "รีเซ็ตการตั้งค่า"
   }
 })) Object.assign(messages[code], labels);
+
+for (const [code, labels] of Object.entries({
+  "en": {
+    "cleared": "Readings cleared.",
+    "undo": "Undo",
+    "installTitle": "Install & offline use"
+  },
+  "zh-TW": {
+    "cleared": "已清除統計。",
+    "undo": "復原",
+    "installTitle": "安裝與離線使用"
+  },
+  "zh-CN": {
+    "cleared": "已清除统计。",
+    "undo": "撤销",
+    "installTitle": "安装与离线使用"
+  },
+  "ja": {
+    "cleared": "記録をリセットしました。",
+    "undo": "元に戻す",
+    "installTitle": "インストールとオフライン利用"
+  },
+  "ko": {
+    "cleared": "측정 기록을 초기화했습니다.",
+    "undo": "실행 취소",
+    "installTitle": "설치 및 오프라인 사용"
+  },
+  "es": {
+    "cleared": "Lecturas borradas.",
+    "undo": "Deshacer",
+    "installTitle": "Instalación y uso sin conexión"
+  },
+  "pt": {
+    "cleared": "Leituras limpas.",
+    "undo": "Desfazer",
+    "installTitle": "Instalação e uso offline"
+  },
+  "fr": {
+    "cleared": "Mesures effacées.",
+    "undo": "Annuler",
+    "installTitle": "Installation et usage hors ligne"
+  },
+  "de": {
+    "cleared": "Messwerte gelöscht.",
+    "undo": "Rückgängig",
+    "installTitle": "Installation & Offline-Nutzung"
+  },
+  "it": {
+    "cleared": "Letture azzerate.",
+    "undo": "Annulla",
+    "installTitle": "Installazione e uso offline"
+  },
+  "ru": {
+    "cleared": "Показания сброшены.",
+    "undo": "Отменить",
+    "installTitle": "Установка и работа офлайн"
+  },
+  "tr": {
+    "cleared": "Ölçümler temizlendi.",
+    "undo": "Geri al",
+    "installTitle": "Kurulum ve çevrimdışı kullanım"
+  },
+  "ar": {
+    "cleared": "تم مسح القراءات.",
+    "undo": "تراجع",
+    "installTitle": "التثبيت والاستخدام دون إنترنت"
+  },
+  "hi": {
+    "cleared": "रीडिंग साफ़ की गई।",
+    "undo": "पूर्ववत करें",
+    "installTitle": "इंस्टॉल और ऑफ़लाइन उपयोग"
+  },
+  "bn": {
+    "cleared": "পরিমাপ মুছে ফেলা হয়েছে।",
+    "undo": "পূর্বাবস্থায় ফেরান",
+    "installTitle": "ইনস্টল ও অফলাইন ব্যবহার"
+  },
+  "id": {
+    "cleared": "Pembacaan dihapus.",
+    "undo": "Urungkan",
+    "installTitle": "Pemasangan & penggunaan luring"
+  },
+  "vi": {
+    "cleared": "Đã xóa kết quả.",
+    "undo": "Hoàn tác",
+    "installTitle": "Cài đặt & dùng ngoại tuyến"
+  },
+  "th": {
+    "cleared": "ล้างค่าการวัดแล้ว",
+    "undo": "เลิกทำ",
+    "installTitle": "การติดตั้งและการใช้งานออฟไลน์"
+  }
+})) Object.assign(messages[code], labels);
 </script>
 <script>
 // Generated by tools/home.mjs from tools/directory-names.json.
@@ -2005,6 +2133,10 @@ document.addEventListener('keydown', event => {
   if (event.key === '?' && !/^(INPUT|TEXTAREA|SELECT)$/.test(tag) && !dialog.open) {
     event.preventDefault();
     openHelp();
+  } else if ((event.code === 'Space' || event.key === ' ') && !dialog.open &&
+      !/^(INPUT|TEXTAREA|SELECT|BUTTON|A|SUMMARY)$/.test(tag)) {
+    event.preventDefault();
+    el('toggle').click();
   } else if (event.key === 'Escape' && dialog.open) {
     dialog.close();
   }
@@ -2057,6 +2189,26 @@ function showDigits(text) {
 
 let meter = createMeter();
 let session = null, message = 'privacy';
+let undoSnapshot = null, undoTimer = 0;
+function clearUndo() {
+  clearTimeout(undoTimer);
+  undoTimer = 0;
+  undoSnapshot = null;
+  const toast = el('undoToast');
+  if (toast) {
+    toast.classList.remove('is-visible');
+    toast.hidden = true;
+  }
+}
+function showUndo(snapshot) {
+  clearTimeout(undoTimer);
+  undoSnapshot = snapshot;
+  const toast = el('undoToast');
+  if (!toast) return;
+  toast.hidden = false;
+  requestAnimationFrame(() => toast.classList.add('is-visible'));
+  undoTimer = setTimeout(clearUndo, 3000);
+}
 function setText(id, value) {
   const node = el(id);
   if (node.textContent !== value) node.textContent = value;
@@ -2072,6 +2224,16 @@ function render() {
   el('elapsed').classList.toggle('hours',duration >= 3600);
   const angle = !duration || noSignal ? -75 : 1.32 * (Math.max(20,Math.min(120,current)) - 70);
   el('needle').style.transform = 'rotate(' + angle + 'deg)';
+  const peakMarker = el('peakMarker');
+  if (peakMarker) {
+    if (!duration || !Number.isFinite(maximum)) {
+      peakMarker.setAttribute('hidden', '');
+    } else {
+      peakMarker.removeAttribute('hidden');
+      const peakAngle = 1.32 * (Math.max(20, Math.min(120, maximum)) - 70);
+      peakMarker.style.transform = 'rotate(' + peakAngle + 'deg)';
+    }
+  }
   el('reset').disabled = !duration;
   const action = session ? (session.stream ? 'pause' : 'cancel') : duration ? 'resume' : 'start';
   if (el('toggle').dataset.mode !== action) el('toggle').dataset.mode = action;
@@ -2169,10 +2331,24 @@ async function start() {
 }
 el('toggle').onclick = () => session ? stop() : start();
 el('reset').onclick = () => {
+  if (!meter.read().duration) return;
+  const previousMeter = meter;
   meter = createMeter();
   if (!session) message = 'privacy';
   render();
+  showUndo(previousMeter);
 };
+el('undoReset')?.addEventListener('click', () => {
+  if (!undoSnapshot) return;
+  meter = undoSnapshot;
+  if (session) {
+    meter.resume();
+  } else {
+    message = meter.read().duration ? 'held' : 'privacy';
+  }
+  clearUndo();
+  render();
+});
 document.addEventListener('visibilitychange',()=>{ if (document.hidden && session) stop(); });
 window.addEventListener('pagehide',()=>{ if (session) stop(); });
 function showRecovery() {

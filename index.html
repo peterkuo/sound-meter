@@ -78,6 +78,9 @@
         <path class="glass-sheen" d="M36 122 Q200 10 364 122 Q200 66 36 122Z" fill="url(#sheen)"/>
         <g id="scale"></g>
         <text x="200" y="134" class="unit">dB</text>
+        <g id="peakMarker" class="peak-marker" transform="rotate(-75 200 192)" hidden>
+          <polygon points="200,20 195.5,11 204.5,11"/>
+        </g>
         <g id="needle" transform="rotate(-75 200 192)">
           <path d="M197.1 199 199.2 19 Q200 17 200.8 19 L202.9 199Z" fill="#df5526"/>
         </g>
@@ -137,13 +140,20 @@
       </div>
     </details>
     <!-- web:install -->
-    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
-    <p data-text="browserUpdates"></p>
-    <span id="updateStatus" role="status"></span>
-    <a id="offline" href="./offline.html" download="sound-meter.html">
-      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
-    </a>
-    <p data-text="downloadHelp"></p>
+    <details id="installGuide">
+      <summary data-text="installTitle">Install &amp; offline use</summary>
+      <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+      <p data-text="browserUpdates"></p>
+      <span id="updateStatus" role="status"></span>
+      <a id="offline" href="./offline.html" download="sound-meter.html">
+        <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+      </a>
+      <p data-text="downloadHelp"></p>
+      <h3>iPhone / iPad</h3>
+      <p data-text="installApple"></p>
+      <h3>Android</h3>
+      <p data-text="installAndroid"></p>
+    </details>
     <details id="versions">
       <summary data-text="pastTitle">Version history</summary>
       <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
@@ -152,10 +162,6 @@
       <ul id="pastVersions"></ul>
       <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
     </details>
-    <h3>iPhone / iPad</h3>
-    <p data-text="installApple"></p>
-    <h3>Android</h3>
-    <p data-text="installAndroid"></p>
     <!-- /web:install -->
     <footer>
       <p data-text="author"></p>
@@ -163,6 +169,10 @@
       <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">View more apps by TaiOne ↗</a>
     </footer>
   </dialog>
+  <div id="undoToast" class="toast undo-toast" role="status" aria-live="polite" hidden>
+    <span id="undoText" data-text="cleared">Readings cleared.</span>
+    <button id="undoReset" type="button" data-text="undo">Undo</button>
+  </div>
   <div id="recovery" class="recovery" role="alert" hidden>
     <p id="recoveryText">Something went wrong. You can reload or reset settings.</p>
     <div class="recovery-actions">
