@@ -1,5 +1,9 @@
 # sound-meter 接手紀錄
 
+## v016 Wave 3 `R114` 儲存鍵遷移與基準 Lint 修繕（2026-12-27）
+
+- **版號與內容**：`v015` → `v016`，重建 `offline.html`。`app.js` 由舊 `webSoundMeter.*` 遷至 `sound-meter.language`、`sound-meter.offset`、`sound-meter.meta`（保留資料夾／Repo／Pages 網址不搬站）；`tools/history.mjs` 未來封存前綴改為 `archive:sound-meter:<ver>:`（既有 `history/*.html` 唯讀不動，`tools/history.test.mjs` 相容舊／新前綴）；`style.css` 新增 `[hidden] { display: none !important; }`。
+
 ## v015 Wave3 產品評審 Top 3 修繕（2026-12-26）
 
 - **版號與離線重建**：依 [REVIEW.md](REVIEW.md) 評審意見由 `v014` 編至 `v015`（`version.js`），執行 `node tools/offline.mjs` 重建 `offline.html`（維持離線單檔 100% 獨立可用）。

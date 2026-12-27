@@ -3,9 +3,9 @@
 const el = id => document.getElementById(id);
 const language = el('language');
 const dialog = document.querySelector('dialog');
-const storageKey = 'webSoundMeter.language';
-const trimKey = 'webSoundMeter.offset';
-const metaKey = 'webSoundMeter.meta';
+const storageKey = 'sound-meter.language';
+const trimKey = 'sound-meter.offset';
+const metaKey = 'sound-meter.meta';
 const schemaVersion = 1;
 let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
 let offset = 0, t;

@@ -36,7 +36,7 @@ export function fixedHTML(html, version, license) {
     throw Error('Review offline content and license before archiving '+version);
 
   // Support the starter's storage methods. Fail closed for other persistence schemes.
-  const key = 'archive:webSoundMeter:'+version+':';
+  const key = 'archive:sound-meter:'+version+':';
   const isolated = html.replace(/\blocalStorage\.(getItem|setItem|removeItem)\(/g,
     (_,method)=>"localStorage."+method+"('"+key+"' + ");
   if (/\blocalStorage\b|sessionStorage|indexedDB|document\.cookie|caches\.|navigator\.storage/.test(

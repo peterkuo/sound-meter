@@ -39,6 +39,7 @@
   :root { --clear-top: calc(env(safe-area-inset-top, 0px) + clamp(20px, 5.5svh, 52px)) }
 }
 * { box-sizing: border-box }
+[hidden] { display: none !important; }
 body {
   margin: 0;
   min-height: 100vh;
@@ -589,7 +590,7 @@ SOFTWARE.</pre></details>
     </div>
   </div>
 <script>
-const RELEASE = 'v015';
+const RELEASE = 'v016';
 </script>
 <script>
 'use strict';
@@ -2026,9 +2027,9 @@ if (typeof module !== 'undefined') module.exports = { createMeter, decibels, ela
 const el = id => document.getElementById(id);
 const language = el('language');
 const dialog = document.querySelector('dialog');
-const storageKey = 'webSoundMeter.language';
-const trimKey = 'webSoundMeter.offset';
-const metaKey = 'webSoundMeter.meta';
+const storageKey = 'sound-meter.language';
+const trimKey = 'sound-meter.offset';
+const metaKey = 'sound-meter.meta';
 const schemaVersion = 1;
 let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
 let offset = 0, t;
