@@ -28,7 +28,7 @@ with sync_playwright() as pw, TemporaryDirectory() as folder:
         # 1 kHz, 0.01 RMS. Nominal model predicts 60 dB.
         f.writeframes(b''.join(struct.pack('<h', round(32768 * .01 * math.sqrt(2) *
                      math.sin(2 * math.pi * i / 48))) for i in range(48000)))
-    browser = pw.chromium.launch(channel='msedge', args=[
+    browser = pw.chromium.launch(channel='chrome', args=[
         '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream',
         '--use-file-for-fake-audio-capture=' + str(tone)])
     ctx = browser.new_context(has_touch=True, locale='zh-TW', viewport={'width':390,'height':844})
